@@ -436,6 +436,22 @@ window.PK_GLOSSARY_NOTES = {
         tag: '成本',
         note: 'VA（Value Analysis，价值分析）与 VE（Value Engineering，价值工程）的合称。核心是把「价值」量化成 **价值 = 功能 / 成本**：功能是客户愿意付钱的那部分，成本按生命周期总成本算，不只是物料价。目的是在**不牺牲质量、性能与可靠性**的前提下剔除非必要成本 —— 不是靠降规格省钱，这两件事客户分得很清。两者同源、阶段不同：VE 用在**新产品开发**，设计阶段就介入，围绕「必要功能」重做方案，从源头避免过度设计；VA 用在**现有产品或量产**，对已有设计、工艺、材料做系统性分析，在不降质量的前提下持续优化成本。客户会议上说 run a VAVE，就是要求出一版降本方案，通常要带上功能拆解与成本拆解。',
       },
+      {
+        cat: 'Packaging & Shipping',
+        en: 'ETD (Estimated Time of Departure)',
+        cn: '预计出发时间 / 预计离港时间',
+        tag: '物流',
+        note: 'Estimated Time of Departure，预计出发时间：某个航班、船舶、车辆或货物**预计离开**的时间，**不一定等于实际出发时间**（实际离港/起飞/发车看 ATD，Actual Time of Departure）。常与 ETA 成对出现：ETD 管「什么时候走」、ETA 管「什么时候到」。海运写「预计离港」，空运写「预计起飞」，陆运与货物写「预计发车 / 预计发货」。写邮件时带上**日期 + 地点**（如 ETD Ningbo 20 May），并用 around / on or about 标明这是预计值，别让它被当成承诺交期。',
+        ex: 'Vessel MV Ninghai 042E: ETD Ningbo around 20 May, ETA Hamburg around 18 June. We will confirm the ATD once the vessel sails.',
+      },
+      {
+        cat: 'Packaging & Shipping',
+        en: 'ETA (Estimated Time of Arrival)',
+        cn: '预计到达时间 / 预计抵达时间',
+        tag: '物流',
+        note: 'Estimated Time of Arrival，预计到达时间：航班、船舶、车辆或货物**预计抵达**目的地的时间，同样**不一定等于实际到达时间**（实际到达看 ATA，Actual Time of Arrival）。它和 ETD 是一对：客户拿 ETA 安排清关、提货、上架与排产，货代拿 ETA 安排到港与派送；一旦甩柜、改船或航班延误，**第一时间更新 ETA** 比道歉更有用。空运写「预计落地 / 到港」，海运写「预计抵港」，陆运写「预计送达」。',
+        ex: 'Our forwarder updated the ETA at Hamburg to 25 June after the rollover; please arrange customs clearance accordingly.',
+      },
     ],
   },
 
