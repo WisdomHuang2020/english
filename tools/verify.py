@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
-"""全站静态验收（v1.13+ 起统一入口）：结构、链接、版本、主题资产计数。
+"""全站静态验收：结构、链接、版本、主题资产计数。
 运行：python tools/verify.py
+（完整验收请跑 tools/check_all.py：本脚本 + 数据口径审计 + 可选浏览器/线上核对）
 """
 import io
 import os

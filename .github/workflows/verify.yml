@@ -1,0 +1,36 @@
+name: Verify site
+
+# 每次 push / PR 自动跑：静态验收（tools/verify.py）+ 数据与口径审计（tools/audit_data.js）。
+# 只依赖 Python 3 与 Node，无第三方包，不访问线上、不部署。
+# 部署工作流 deploy-lighthouse.yml 在推送服务器前也会跑同一份脚本（不过不部署）。
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: site audit (verify.py + data)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run site audit
+        run: python tools/check_all.py --verbose

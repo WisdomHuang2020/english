@@ -47,6 +47,10 @@ jobs:
         with:
           fetch-depth: 0
 
+      # 部署前先过自动验收（verify.py + 数据口径审计）：不过不推送服务器
+      - name: Site audit before deploy
+        run: python3 tools/check_all.py --verbose
+
       - name: Check configuration
         id: cfg
         env:
@@ -157,7 +161,7 @@ jobs:
 
           # ── 2/3 内容指纹：标题 + 版本串 ────────────────────────────────
           html=$(curl -sS -m 20 "$BASE/")
-          if printf '%s' "$html" | grep -q '邮件英语学习站'; then
+          if printf '%s' "$html" | grep -q '外贸英语学习站'; then
             echo "::notice title=核验通过::线上可达且标题命中"
           else
             echo "::warning title=核验存疑::线上可达但内容指纹未命中，可能是缓存"
