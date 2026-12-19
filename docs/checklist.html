@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>单证与物流检查清单 · 外贸英语学习站</title>
+<meta name="description" content="单证与物流 10 项检查清单：装船前 4 项、交单与运输 3 项、到货与理赔 3 项；附单单一致六字段速查表与五个单证物流坑。勾选状态独立记在本机浏览器。" />
+<link rel="canonical" href="https://www.english.power-knowledge.tech/docs/checklist" />
+<meta name="theme-color" content="#0a0a0a" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f766e'/><path d='M9 13v10M23 13v10M9 18h14' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/></svg>" />
+<script>
+  (function () {
+    var IDS = ['dark-teal', 'blue', 'navy-tech', 'graphite', 'warm-paper', 'forest', 'indigo', 'sea-salt'];
+    var BG = { 'dark-teal': '#0a0a0a', blue: '#f6f7f9', 'navy-tech': '#0b1a2b', graphite: '#f2f3f5', 'warm-paper': '#faf6ed', forest: '#0c1712', indigo: '#f6f5fc', 'sea-salt': '#eef7f7' };
+    try {
+      var q = new URLSearchParams(location.search).get('theme');
+      var v = IDS.indexOf(q) >= 0 ? q : localStorage.getItem('pk-theme');
+      if (IDS.indexOf(v) >= 0) {
+        document.documentElement.dataset.theme = v;
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m && BG[v]) m.setAttribute('content', BG[v]);
+      }
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="/assets/css/theme-vars.css" />
+<link rel="stylesheet" href="/assets/css/theme-switcher.css" />
+<link rel="stylesheet" href="/assets/css/header.css" />
+<link rel="stylesheet" href="/assets/css/footer.css" />
+<link rel="stylesheet" href="/assets/css/site.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="外贸英语学习站首页">
+      <i class="mark" aria-hidden="true"></i>
+      <span class="brand-text">
+        <span class="brand-en">TRADE ENGLISH</span>
+        <span class="brand-sub">外贸英语 · 单证物流</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navlinks">目录 ▾</button>
+    <nav class="navlinks" id="navlinks" aria-label="主导航">
+      <a href="/">首页</a>
+      <a href="/docs/" data-topic="docs">单证物流</a>
+      <a href="/docs/templates">模板库</a>
+      <a href="/docs/phrases">句式库</a>
+      <a href="/contracts/">合同条款</a>
+      <a href="/email/">邮件英语</a>
+      <a href="/outreach/">开发跟进</a>
+      <a href="/docs/checklist">检查清单</a>
+      <a href="/docs/quiz">自测</a>
+    </nav>
+    <a class="group-entry" href="https://power-knowledge.tech/">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path>
+        <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+      </svg>
+      站群入口
+    </a>
+    <div id="pk-theme-switcher"></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="shell">
+    <div class="content-grid">
+      <aside class="toc" aria-label="本页目录">
+        <h4>本页目录</h4>
+        <a href="#check">10 项清单</a>
+        <a href="#match">单单一致速查</a>
+        <a href="#pits">五个单证物流坑</a>
+        <a class="toc-back" href="/docs/">← 主题首页</a>
+      </aside>
+
+      <article class="prose">
+        <p class="eyebrow">装船前 · 交单中 · 到货后</p>
+        <h1 style="font-size:clamp(26px,3.2vw,34px);margin-bottom:12px">单证与物流检查清单</h1>
+        <p style="font-size:16.5px">
+          单证和物流的坑，几乎都出在<strong>一处对不上、一个时间点没写清、一份证据没留</strong>：发票与提单品名差一个词、保险单日期晚于装船日、甩柜只收到一句口头通知、签收单写了 clean POD。<br />这张清单分装船前、交单与运输、到货与理赔三段共 10 项，勾选状态只存在本机浏览器，与前面六份清单分开记。
+        </p>
+
+<h2 id="check"><span class="num">01</span>装船前 / 交单与运输 / 到货与理赔 10 项</h2>
+        <div class="progress-line"><i id="check-bar"></i></div>
+        <p class="progress-text" id="check-text">0 / 10 项已确认</p>
+
+        <ul class="checklist" id="checklist" data-key="docs-check" data-done="可以发单了">
+          <li style="list-style:none;counter-increment:none;margin-top:4px;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--color-text-muted)">装船前 · 4 项</li>          <li>
+            <label class="check-item">
+              <input type="checkbox" data-id="d1" />
+              <span class="box" aria-hidden="true"></span>
+              <span class="ck-text">单证清单齐：PI、CI、PL、B/L、CO / Form E、保险单、检验证书，每种确认谁出、份数多少<small>信用证下按证上的出证方与措辞，不按习惯</small></span>
+            </label>
+          </li>          <li>
+            <label class="check-item">
+              <input type="checkbox" data-id="d2" />
+              <span class="box" aria-hidden="true"></span>
+              <span class="ck-text">单单一致：品名型号、数量、毛净重、金额、港口、装运日在 CI / PL / B/L / CO 对得上<small>信用证品名照抄证上措辞，不同写法会被判不符</small></span>
+            </label>
+          </li>          <li>
+            <label class="check-item">
+              <input type="checkbox" data-id="d3" />
+              <span class="box" aria-hidden="true"></span>
+              <span class="ck-text">信用证三筛子先看：金额与公差、最迟装运日、有效期与交单地<small>软条款（申请人出证/会签）立刻提改证，收到证 2 天内</small></span>
+            </label>
+          </li>          <li>
+            <label class="check-item">
+              <input type="checkbox" data-id="d4" />
+              <span class="box" aria-hidden="true"></span>
+              <span class="ck-text">订舱确认到手：S/O、截单、VGM、截关时间与 ETD；SI 按时提交<small>订舱信带品名/HS/件重体/柜型/条款，拿回截止时间</small></span>
+            </label>
+          </li>
+          <li style="list-style:none;counter-increment:none;margin-top:10px;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--color-text-muted)">交单与运输 · 3 项</li>          <li>
+            <label class="check-item">
+              <input type="checkbox" data-id="d5" />
+              <span class="box" aria-hidden="true"></span>
+              <span class="ck-text">提单草稿核对：抬头、通知方、品名、港口、装船日；改单在装船后 1 天内提出<small>正本 / 电放 / 海运单先定；电放前确认全款到账</small></span>
+            </label>
+          </li>          <li>
+            <label class="check-item">
+              <input type="checkbox" data-id="d6" />
+              <span class="box" aria-hidden="true"></span>
+              <span class="ck-text">交单期前备齐：交单信列单证份数 + 发票号 + 船名航次 + 请签收确认<small>交单期前 5 个工作日备单，逸期就改证或改单</small></span>
+            </label>
+          </li>          <li>
+            <label class="check-item">
+              <input type="checkbox" data-id="d7" />
+              <span class="box" aria-hidden="true"></span>
+              <span class="ck-text">拿到底单与船期：B/L 号、ETD、ETA；船开后当天发 shipment notice 给客户<small>客户、货代说清；延误别隐瞒，事实 + 新日期</small></span>
+            </label>
+          </li>
+          <li style="list-style:none;counter-increment:none;margin-top:10px;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--color-text-muted)">到货与理赔 · 3 项</li>          <li>
+            <label class="check-item">
+              <input type="checkbox" data-id="d8" />
+              <span class="box" aria-hidden="true"></span>
+              <span class="ck-text">甩柜/延误时三件事：书面原因、新船期与新 ETA、滞箱费与堆存费归属<small>船司超舱导致的滞箱费不轻易认；要明细再付</small></span>
+            </label>
+          </li>          <li>
+            <label class="check-item">
+              <input type="checkbox" data-id="d9" />
+              <span class="box" aria-hidden="true"></span>
+              <span class="ck-text">客户问认证先答三步：有没有、哪个型号、哪一种状态（已有/在办/不适用）<small>不写「什么证都有」；按系列给文号与报告</small></span>
+            </label>
+          </li>          <li>
+            <label class="check-item">
+              <input type="checkbox" data-id="d10" />
+              <span class="box" aria-hidden="true"></span>
+              <span class="ck-text">到货四步：卸货前拍柜门封条、签收单备注、留照片视频、48 小时内书面通知<small>短装/破损两方案：补发或贷记单；保险索赔先通知再核损</small></span>
+            </label>
+          </li>
+        </ul>
+        <button class="btn btn--ghost btn--sm" type="button" id="check-reset">重置勾选</button>
+
+<h2 id="match"><span class="num">02</span>单单一致速查：六个字段</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>字段</th><th>CI</th><th>PL</th><th>B/L</th><th>CO / 证</th></tr></thead>
+    <tbody>
+      <tr><td><b>品名 / 型号</b></td><td>完整描述</td><td>同 CI</td><td>同 CI，不写 see attached</td><td>同 CI</td></tr>
+      <tr><td><b>数量</b></td><td>1,000 pcs</td><td>1,000 pcs</td><td>1,000 pcs</td><td>1,000 pcs</td></tr>
+      <tr><td><b>毛净重</b></td><td>与 PL 一致</td><td>毛 480 / 净 450 kg</td><td>毛 480 kg</td><td>—</td></tr>
+      <tr><td><b>金额 / 币种</b></td><td>USD 12,400.00</td><td>—</td><td>—</td><td>引用发票号</td></tr>
+      <tr><td><b>港口 / 路线</b></td><td>Ningbo → Hamburg</td><td>—</td><td>Ningbo → Hamburg</td><td>—</td></tr>
+      <tr><td><b>日期</b></td><td>≤ 装运日</td><td>同 CI</td><td>装船日 = 装运日</td><td>≤ 装运日</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="pits"><span class="num">03</span>五个最容易出钱的坑</h2>
+<div class="steps">
+  <div class="step">
+    <div>
+      <h3>品名差一个词</h3>
+      <p>发票写 <span class="en">LED panel 36W</span>，提单写 <span class="en">LED lighting fixture</span>——银行判不符点、海关查验。信用证下照抄证上原文。</p>
+    </div>
+  </div>
+  <div class="step">
+    <div>
+      <h3>保险单日期晚于装运日</h3>
+      <p>不合规也不符点；船期确认当天投保，日期 ≤ 装运日。</p>
+    </div>
+  </div>
+  <div class="step">
+    <div>
+      <h3>交单期算错</h3>
+      <p>装运后 21 天交单，但你用「收到提单后」开始算——证上写的是装运日或提单日后。按证算。</p>
+    </div>
+  </div>
+  <div class="step">
+    <div>
+      <h3>甩柜没要书面通知</h3>
+      <p>口头一句 <span class="en">rolled to next week</span>，第二天滞箱费账单来了。邮件要「书面原因 + 新船期 + 费用归属」。</p>
+    </div>
+  </div>
+  <div class="step">
+    <div>
+      <h3>签收单签成 clean POD</h3>
+      <p>没有备注的签收单，事后破损短装很难向承运人主张。宁写 <span class="en">subject to inspection</span>。</p>
+    </div>
+  </div>
+</div>
+
+<div class="pager">
+  <a href="/docs/phrases"><small>上一页</small><strong>← 60 条句式库</strong></a>
+  <a class="next" href="/docs/quiz"><small>下一页</small><strong>8 题自测 →</strong></a>
+</div>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="foot-brand">
+          <i class="mark" aria-hidden="true"></i>
+          <b>TRADE ENGLISH</b>
+        </div>
+        <p class="foot-desc">
+          外贸英语学习站。六个主题分别管写（邮件）、见面（展会）、连线（电话会议）、第一封信（开发跟进）、白纸黑字（合同条款）与跨文化分寸；主题七《单证与物流》管「货出去、单回来、钱到账」：七种单证、审证与改证、订舱与延误、商检认证、短装破损与理赔。
+        </p>
+        <p class="foot-note foot-note-tight">
+          视觉规范：power-knowledge.tech 站群通用 8 套主题，与主入口 / LLC 系列一致。
+        </p>
+        <a class="foot-back" href="https://power-knowledge.tech/">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5"></path>
+            <path d="M5 9.5V21h14V9.5"></path>
+          </svg>
+          返回站群入口
+        </a>
+      </div>
+      <div class="foot-col">
+        <h4>章节导航</h4>
+        <div class="foot-links">
+          <a href="/">首页</a>
+          <a href="/docs/">单证与物流</a>
+          <a href="/docs/paperwork">单证清单</a>
+          <a href="/docs/lc">信用证审证</a>
+          <a href="/docs/booking">订舱与延误</a>
+          <a href="/docs/compliance">商检与认证</a>
+          <a href="/docs/claims">短装破损理赔</a>
+          <a href="/docs/templates">模板库</a>
+          <a href="/docs/phrases">句式库</a>
+          <a href="/docs/checklist">检查清单</a>
+          <a href="/docs/quiz">自测</a>
+          <a href="/email/">邮件英语</a>
+          <a href="/contracts/">合同条款</a>
+          <a href="/culture/">跨文化沟通</a>
+          <a href="/outreach/">开发跟进</a>
+          <a href="/glossary/">行业词汇</a>
+          <a href="/docs/#faq">常见问题</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>资料口径</h4>
+        <p class="foot-note">
+          内容基础：单证与物流英语参考《商务英语常用术语释义》《商务英语实战精选》《Guide to Good Business Communications》《英文商务邮件必备表达》与公开的承运、银行与认证规则说明。例句中的公司、船名、单号、金额与日期均为虚构，仅作写法演示。
+        </p>
+        <p class="foot-note">
+          规则提示：提单条款、信用证惯例（UCP 600）、目的港费用与各认证（CE / UKCA / UL / RoHS / REACH / FCC 等）要求会更新，实务请以承运人、开证行、认证机构与进口国最新公告为准；站内内容为写作与沟通参考，不构成法律、合规或运输意见。
+        </p>
+        <h4 class="foot-h-gap">版权</h4>
+        <p class="foot-note">
+          站内例句、模板与讲解文字为作者整理撰写；提及的商标、标准与产品名称归各自权利人所有，仅作说明用途。
+        </p>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <div>
+        <p class="foot-copy">© 2026 外贸英语学习站 · 内容仅供学习与写作参考</p>
+        <div class="foot-beian">
+          <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">苏ICP备2026073104号-1</a>
+          <a href="https://beian.mps.gov.cn/#/query/webSearch?code=32021402005238"
+             target="_blank" rel="noreferrer">
+            <img src="/beian.png" alt="" />苏公网安备32021402005238号
+          </a>
+        </div>
+      </div>
+      <div class="foot-legal-right"><span class="app-version">v1.7.0</span></div>
+    </div>
+    <div class="foot-disclaimer">
+      <p>
+        <b>免责声明：</b>本站为个人非商业性语言学习分享，与任何企业、机构或客户无隶属关系，不代表雇主或第三方立场。
+      </p>
+      <p>
+        站内句式、模板与讲解基于公开资料与个人实务整理，仅供学习与写作参考，不构成商业、法律或合规承诺；
+        因直接套用站内表述导致的商务损失或纠纷，作者不承担责任。
+      </p>
+      <p>
+        站内文字与整理成果著作权归作者所有，转载请注明出处且不得用于商业用途；
+        文中提及的公司名、产品名、标准与商标归各自权利人，仅作技术说明，不代表隶属或背书。如涉第三方权利，请联系删除。
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

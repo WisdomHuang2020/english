@@ -1,0 +1,21 @@
+{
+  "name": "docs",
+  "pages": [
+    "index",
+    "paperwork",
+    "lc",
+    "booking",
+    "compliance",
+    "claims",
+    "templates",
+    "phrases",
+    "checklist",
+    "quiz"
+  ],
+  "phrases": 60,
+  "tpl": 8,
+  "vars": 14,
+  "ck": 10,
+  "quiz": 8,
+  "errors": 10
+}

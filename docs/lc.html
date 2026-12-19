@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>信用证审证：10 项、不符点与改证请求 · 外贸英语学习站</title>
+<meta name="description" content="外贸信用证审证：开证前/后 10 个审核要点、八个常见不符点避法、改证请求范文、交单后被拒付的三条路与回复邮件，附审证顺序。" />
+<link rel="canonical" href="https://www.english.power-knowledge.tech/docs/lc" />
+<meta name="theme-color" content="#0a0a0a" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f766e'/><path d='M9 13v10M23 13v10M9 18h14' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/></svg>" />
+<script>
+  (function () {
+    var IDS = ['dark-teal', 'blue', 'navy-tech', 'graphite', 'warm-paper', 'forest', 'indigo', 'sea-salt'];
+    var BG = { 'dark-teal': '#0a0a0a', blue: '#f6f7f9', 'navy-tech': '#0b1a2b', graphite: '#f2f3f5', 'warm-paper': '#faf6ed', forest: '#0c1712', indigo: '#f6f5fc', 'sea-salt': '#eef7f7' };
+    try {
+      var q = new URLSearchParams(location.search).get('theme');
+      var v = IDS.indexOf(q) >= 0 ? q : localStorage.getItem('pk-theme');
+      if (IDS.indexOf(v) >= 0) {
+        document.documentElement.dataset.theme = v;
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m && BG[v]) m.setAttribute('content', BG[v]);
+      }
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="/assets/css/theme-vars.css" />
+<link rel="stylesheet" href="/assets/css/theme-switcher.css" />
+<link rel="stylesheet" href="/assets/css/header.css" />
+<link rel="stylesheet" href="/assets/css/footer.css" />
+<link rel="stylesheet" href="/assets/css/site.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="外贸英语学习站首页">
+      <i class="mark" aria-hidden="true"></i>
+      <span class="brand-text">
+        <span class="brand-en">TRADE ENGLISH</span>
+        <span class="brand-sub">外贸英语 · 单证物流</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navlinks">目录 ▾</button>
+    <nav class="navlinks" id="navlinks" aria-label="主导航">
+      <a href="/">首页</a>
+      <a href="/docs/" data-topic="docs">单证物流</a>
+      <a href="/docs/templates">模板库</a>
+      <a href="/docs/phrases">句式库</a>
+      <a href="/contracts/">合同条款</a>
+      <a href="/email/">邮件英语</a>
+      <a href="/outreach/">开发跟进</a>
+      <a href="/docs/checklist">检查清单</a>
+      <a href="/docs/quiz">自测</a>
+    </nav>
+    <a class="group-entry" href="https://power-knowledge.tech/">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path>
+        <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+      </svg>
+      站群入口
+    </a>
+    <div id="pk-theme-switcher"></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="shell">
+    <div class="content-grid">
+      <aside class="toc" aria-label="本页目录">
+        <h4>本页目录</h4>
+        <a href="#check">审证 10 项</a>
+        <a href="#discrep">八个不符点</a>
+        <a href="#amend">改证请求</a>
+        <a href="#present">交单与不符点</a>
+        <a href="#errors">中式纠错</a>
+        <a href="#order">审证的顺序</a>
+        <a class="toc-back" href="/docs/">← 主题首页</a>
+      </aside>
+
+      <article class="prose">
+        <p class="eyebrow">模块 02 · 单证与物流</p>
+        <h1 style="font-size:clamp(26px,3.2vw,34px);margin-bottom:12px">信用证审证</h1>
+        <p style="font-size:16.5px">
+          信用证的英文句子多，但真正决定能否收到钱的只有三件事：<strong>金额、装运期、有效期与交单期</strong>。审证就是在这三件事上找不一致；找到了，用一封具体的改证请求把它改成你能做的。
+        </p>
+
+<h2 id="check"><span class="num">01</span>审证 10 项：开证前审一遍，收到后 2 天内再审一遍</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>项</th><th>看什么</th><th>风险信号</th></tr></thead>
+    <tbody>
+      <tr><td><b>1 开证行</b></td><td>是否可接受、国家/信用风险</td><td>小银行、高风险地区：要求保兑 confirm</td></tr>
+      <tr><td><b>2 类型与兑付</b></td><td><span class="en">irrevocable / at sight / available with … by payment</span></td><td>可撤销、承兑/远期超出约定</td></tr>
+      <tr><td><b>3 金额与公差</b></td><td>币种、金额、±% 溢短装</td><td>金额与合同差、没有公差</td></tr>
+      <tr><td><b>4 货物描述</b></td><td>品名、型号、规格是否与合同/单证可一致</td><td>描述过于复杂无法照抄</td></tr>
+      <tr><td><b>5 单证要求</b></td><td>每种单证的份数、出证方、内容要求</td><td>要求申请人出具或会签的证书（软条款）</td></tr>
+      <tr><td><b>6 最迟装运期</b></td><td>是否可行，留缓冲</td><td>比合同短、比排产早</td></tr>
+      <tr><td><b>7 有效期与交单期</b></td><td>到期日；装运后多少天交单（通常 21 天内）</td><td>有效期在装运日之前；交单期过短（如 5 天）</td></tr>
+      <tr><td><b>8 交单地点</b></td><td>是否在受益人所在国</td><td>要求在国外交单：在途过期风险</td></tr>
+      <tr><td><b>9 分批与转运</b></td><td>是否允许 <span class="en">partial shipment / transshipment</span></td><td>不允许转运但有中转</td></tr>
+      <tr><td><b>10 费用</b></td><td>开证行以外的费用由申请人承担</td><td><span class="en">all charges inside China for beneficiary</span> 可争</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="discrep"><span class="num">02</span>八个最常见的不符点及避法</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>不符点</th><th>典型原因</th><th>怎么避</th></tr></thead>
+    <tbody>
+      <tr><td><b>迟装运</b></td><td>船期晚于证上 <span class="en">latest shipment date</span></td><td>订舱前先看证；赶不上就申请改证（展期）</td></tr>
+      <tr><td><b>迟交单</b></td><td>装运后凑单超过交单期</td><td>交单期前 10 天备单；先交单后等原件</td></tr>
+      <tr><td><b>发票金额超证</b></td><td>货量多、运费没计入或漏扣</td><td>开证时写 ±5% 公差；发票金额≤证额</td></tr>
+      <tr><td><b>品名描述不一致</b></td><td>发票与证的描述用词不同</td><td>信用证下手打描述，一字不差；不简写</td></tr>
+      <tr><td><b>保险单日期晚于装运日</b></td><td>开船了才去投保</td><td>船期确认当天投保；保险单日期 ≤ 装运日</td></tr>
+      <tr><td><b>提单抬头 / 通知方不符</b></td><td>直接写买方名字而非证上要求</td><td>按证上 <span class="en">consigned to order of … / notify …</span> 出稿</td></tr>
+      <tr><td><b>运输单据未背书</b></td><td>提单背面漏签</td><td>核对证上 <span class="en">blank endorsed / endorsed to order of</span></td></tr>
+      <tr><td><b>缺单据或份数不足</b></td><td>漏寄证书或份数少一张</td><td>按证做 checklist，逐项打勾再交单</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="amend"><span class="num">03</span>改证请求：一封邮件说清改什么</h2>
+<div class="mail">
+  <dl class="mail-head">
+      <dt>Subject</dt><dd>L/C advice — amendment requested for L/C No. LC-2026-0418</dd>
+      <dt>Timing</dt><dd>收到证后 2 个工作日内；开证前一并核对最佳</dd>
+  </dl>
+  <div class="mail-body">
+      <p>Dear Anna,</p>
+      <p>Thank you for arranging L/C No. LC-2026-0418 for USD 12,400.00. We have reviewed the credit and would ask for the following amendments:</p>
+      <p>1. Clause 44C (Latest shipment date): extend from 15 May 2026 to 31 May 2026.<br />2. Clause 46A: the inspection certificate should be issued by an independent inspection company (e.g. SGS), not by the applicant.<br />3. Clause 31D (Expiry place): the credit should be available for negotiation in China.</p>
+      <p>Besides the above, all terms of LC-2026-0418 remain unchanged. Could you please confirm once the amendment is issued, so we can plan the shipment accordingly?</p>
+      <p>Best regards,<br />Lin Tao · Brightline Lighting</p>
+  </div>
+  <p class="mail-note">
+    改证请求三件事：引用条款号、写清「改什么」与「改后是什么」、请对方确认修改后的版本。不要只说 <span class="en">Please change the L/C</span>。
+  </p>
+</div>
+
+<h2 id="present"><span class="num">04</span>交单与不符点处理：三条路</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>情形</th><th>可以怎么做</th><th>谁承担</th></tr></thead>
+    <tbody>
+      <tr><td><b>还没交单就发现不符点</b></td><td>改单重做（发票重打、提单改单），在交单期内交</td><td>自己，改单费通常低</td></tr>
+      <tr><td><b>交单后被开证行拒付</b></td><td>请开证行联系申请人接受不符点（waiver）；同时准备改单重交</td><td>申请人是否同意；说明理由</td></tr>
+      <tr><td><b>不符点很小、时间又紧</b></td><td>带不符点议付（with recourse）或凭保函议付</td><td>议付行可追索；保函由卖方银行承担</td></tr>
+      <tr><td><b>证我没法履约（赶不上/船期）</b></td><td>提前申请展期 / 改证，留出船期缓冲</td><td>越早提改证越便宜</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="mail">
+  <dl class="mail-head">
+      <dt>Subject</dt><dd>Re: Discrepancy request — L/C No. LC-2026-0418</dd>
+      <dt>Points</dt><dd>被拒付时先发信沟通，不要沉默</dd>
+  </dl>
+  <div class="mail-body">
+      <p>Dear Sirs,</p>
+      <p>We have received your notice of discrepancy dated 24 May 2026 regarding the insurance policy date. We are arranging a corrected policy dated 19 May and will represent documents within the credit validity.</p>
+      <p>In the meantime, could you please advise whether the applicant would accept a waiver so that payment is not further delayed? We will keep you updated by 26 May.</p>
+      <p>Yours faithfully,<br />Lin Tao · Brightline Lighting</p>
+  </div>
+  <p class="mail-note">
+    收到拒付先冷静：① 问自己能不能在交单期内改单；② 同时请银行沟通接受不符点；③ 保持书面记录。时间来得及，就自己改。
+  </p>
+</div>
+
+<h2 id="errors"><span class="num">05</span>中式纠错：审证</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>别写 / 别说</th><th>改成</th><th>为什么</th></tr></thead>
+    <tbody>
+      <tr><td><span class="bad">Please change the L/C, we can not accept it.</span></td><td><span class="good">We would ask for the following amendments to LC-2026-0418: clause 44C latest shipment date extended to 31 May; clause 46A inspection certificate issued by an independent company; clause 31D expiry for negotiation in China.</span></td><td>改证要具体到条款号与改后的文字，银行才动作快</td></tr>
+      <tr><td><span class="bad">The insurance policy date is not important.</span></td><td><span class="good">Please note that the insurance policy must be dated on or before the shipment date; the current draft shows 21 May against a B/L date of 20 May.</span></td><td>保险单日期晚于装运日是不符点，不是小事</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="order"><span class="num">06</span>审证的顺序：先看三个筛子</h2>
+<div class="steps">
+  <div class="step">
+    <div>
+      <h3>先看三个「筛子」</h3>
+      <p>金额与币种、最迟装运期、有效期与交单地——这三个不对，其他都不用看。</p>
+    </div>
+  </div>
+  <div class="step">
+    <div>
+      <h3>再看单证要求</h3>
+      <p>每种单证：谁出、出什么内容、份数多少。遇到「applicant 出具/会签」立刻标红。</p>
+    </div>
+  </div>
+  <div class="step">
+    <div>
+      <h3>最后看细节</h3>
+      <p>分批与转运、包装、唛头、费用条款。整理成一张表发邮件请对方确认。</p>
+    </div>
+  </div>
+</div>
+
+<div class="pager">
+  <a href="/docs/paperwork"><small>上一页</small><strong>← 单证清单</strong></a>
+  <a class="next" href="/docs/booking"><small>下一页</small><strong>订舱与延误 →</strong></a>
+</div>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="foot-brand">
+          <i class="mark" aria-hidden="true"></i>
+          <b>TRADE ENGLISH</b>
+        </div>
+        <p class="foot-desc">
+          外贸英语学习站。六个主题分别管写（邮件）、见面（展会）、连线（电话会议）、第一封信（开发跟进）、白纸黑字（合同条款）与跨文化分寸；主题七《单证与物流》管「货出去、单回来、钱到账」：七种单证、审证与改证、订舱与延误、商检认证、短装破损与理赔。
+        </p>
+        <p class="foot-note foot-note-tight">
+          视觉规范：power-knowledge.tech 站群通用 8 套主题，与主入口 / LLC 系列一致。
+        </p>
+        <a class="foot-back" href="https://power-knowledge.tech/">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5"></path>
+            <path d="M5 9.5V21h14V9.5"></path>
+          </svg>
+          返回站群入口
+        </a>
+      </div>
+      <div class="foot-col">
+        <h4>章节导航</h4>
+        <div class="foot-links">
+          <a href="/">首页</a>
+          <a href="/docs/">单证与物流</a>
+          <a href="/docs/paperwork">单证清单</a>
+          <a href="/docs/lc">信用证审证</a>
+          <a href="/docs/booking">订舱与延误</a>
+          <a href="/docs/compliance">商检与认证</a>
+          <a href="/docs/claims">短装破损理赔</a>
+          <a href="/docs/templates">模板库</a>
+          <a href="/docs/phrases">句式库</a>
+          <a href="/docs/checklist">检查清单</a>
+          <a href="/docs/quiz">自测</a>
+          <a href="/email/">邮件英语</a>
+          <a href="/contracts/">合同条款</a>
+          <a href="/culture/">跨文化沟通</a>
+          <a href="/outreach/">开发跟进</a>
+          <a href="/glossary/">行业词汇</a>
+          <a href="/docs/#faq">常见问题</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>资料口径</h4>
+        <p class="foot-note">
+          内容基础：单证与物流英语参考《商务英语常用术语释义》《商务英语实战精选》《Guide to Good Business Communications》《英文商务邮件必备表达》与公开的承运、银行与认证规则说明。例句中的公司、船名、单号、金额与日期均为虚构，仅作写法演示。
+        </p>
+        <p class="foot-note">
+          规则提示：提单条款、信用证惯例（UCP 600）、目的港费用与各认证（CE / UKCA / UL / RoHS / REACH / FCC 等）要求会更新，实务请以承运人、开证行、认证机构与进口国最新公告为准；站内内容为写作与沟通参考，不构成法律、合规或运输意见。
+        </p>
+        <h4 class="foot-h-gap">版权</h4>
+        <p class="foot-note">
+          站内例句、模板与讲解文字为作者整理撰写；提及的商标、标准与产品名称归各自权利人所有，仅作说明用途。
+        </p>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <div>
+        <p class="foot-copy">© 2026 外贸英语学习站 · 内容仅供学习与写作参考</p>
+        <div class="foot-beian">
+          <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">苏ICP备2026073104号-1</a>
+          <a href="https://beian.mps.gov.cn/#/query/webSearch?code=32021402005238"
+             target="_blank" rel="noreferrer">
+            <img src="/beian.png" alt="" />苏公网安备32021402005238号
+          </a>
+        </div>
+      </div>
+      <div class="foot-legal-right"><span class="app-version">v1.7.0</span></div>
+    </div>
+    <div class="foot-disclaimer">
+      <p>
+        <b>免责声明：</b>本站为个人非商业性语言学习分享，与任何企业、机构或客户无隶属关系，不代表雇主或第三方立场。
+      </p>
+      <p>
+        站内句式、模板与讲解基于公开资料与个人实务整理，仅供学习与写作参考，不构成商业、法律或合规承诺；
+        因直接套用站内表述导致的商务损失或纠纷，作者不承担责任。
+      </p>
+      <p>
+        站内文字与整理成果著作权归作者所有，转载请注明出处且不得用于商业用途；
+        文中提及的公司名、产品名、标准与商标归各自权利人，仅作技术说明，不代表隶属或背书。如涉第三方权利，请联系删除。
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>单证与物流句式库 · 外贸英语学习站</title>
+<meta name="description" content="60 条单证与物流短句：单证与寄单、信用证与审证、订舱与延误、商检与认证、短装破损理赔五组，中英对照并标语气。" />
+<link rel="canonical" href="https://www.english.power-knowledge.tech/docs/phrases" />
+<meta name="theme-color" content="#0a0a0a" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f766e'/><path d='M9 13v10M23 13v10M9 18h14' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/></svg>" />
+<script>
+  (function () {
+    var IDS = ['dark-teal', 'blue', 'navy-tech', 'graphite', 'warm-paper', 'forest', 'indigo', 'sea-salt'];
+    var BG = { 'dark-teal': '#0a0a0a', blue: '#f6f7f9', 'navy-tech': '#0b1a2b', graphite: '#f2f3f5', 'warm-paper': '#faf6ed', forest: '#0c1712', indigo: '#f6f5fc', 'sea-salt': '#eef7f7' };
+    try {
+      var q = new URLSearchParams(location.search).get('theme');
+      var v = IDS.indexOf(q) >= 0 ? q : localStorage.getItem('pk-theme');
+      if (IDS.indexOf(v) >= 0) {
+        document.documentElement.dataset.theme = v;
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m && BG[v]) m.setAttribute('content', BG[v]);
+      }
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="/assets/css/theme-vars.css" />
+<link rel="stylesheet" href="/assets/css/theme-switcher.css" />
+<link rel="stylesheet" href="/assets/css/header.css" />
+<link rel="stylesheet" href="/assets/css/footer.css" />
+<link rel="stylesheet" href="/assets/css/site.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="外贸英语学习站首页">
+      <i class="mark" aria-hidden="true"></i>
+      <span class="brand-text">
+        <span class="brand-en">TRADE ENGLISH</span>
+        <span class="brand-sub">外贸英语 · 单证物流</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navlinks">目录 ▾</button>
+    <nav class="navlinks" id="navlinks" aria-label="主导航">
+      <a href="/">首页</a>
+      <a href="/docs/" data-topic="docs">单证物流</a>
+      <a href="/docs/templates">模板库</a>
+      <a href="/docs/phrases">句式库</a>
+      <a href="/contracts/">合同条款</a>
+      <a href="/email/">邮件英语</a>
+      <a href="/outreach/">开发跟进</a>
+      <a href="/docs/checklist">检查清单</a>
+      <a href="/docs/quiz">自测</a>
+    </nav>
+    <a class="group-entry" href="https://power-knowledge.tech/">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path>
+        <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+      </svg>
+      站群入口
+    </a>
+    <div id="pk-theme-switcher"></div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" style="padding:52px 0 24px">
+    <div class="shell">
+      <p class="eyebrow">单证物流句式库 · 60 条</p>
+      <h1 style="font-size:clamp(24px,2.8vw,32px)">60 条单证物流短句，按一票货的流程分类</h1>
+      <p class="lead">
+        按一票货的流程分：记单与寄单 → 信用证审证 → 订舱与延误 → 商检认证 → 理赔。
+        每条都标了语气档位：
+        <span class="tag tag--formal">偏正式</span>
+        <span class="tag">中性</span>
+        <span class="tag tag--friendly">友好</span>
+        点 ★ 收藏，下次要写要发前把要用的十几条过两遍。
+      </p>
+    </div>
+  </section>
+
+  <div class="shell" style="padding-bottom:64px">
+    <input class="search-input" id="phrase-search" type="search" placeholder="搜索英文或中文，例如：B/L、amendment、rollover、claim…" autocomplete="off" />
+    <div class="filters">
+      <button class="chip on" type="button" data-cat="all">全部</button>
+      <button class="chip" type="button" data-cat="paperwork">单证与寄单</button>
+      <button class="chip" type="button" data-cat="lc">信用证与审证</button>
+      <button class="chip" type="button" data-cat="booking">订舱与延误</button>
+      <button class="chip" type="button" data-cat="compliance">商检与认证</button>
+      <button class="chip" type="button" data-cat="claims">短装破损理赔</button>
+      <button class="chip" type="button" id="only-fav" aria-pressed="false">只看收藏 ★</button>
+      <span class="hint" id="phrase-count" style="align-self:center;font-size:12.5px;color:var(--color-text-muted)"></span>
+    </div>
+
+    <div id="phrase-list">
+
+      <div class="phrase-group" data-cat="paperwork">
+        <h3>单证与寄单 · Documents</h3>
+        <div class="phrase" data-id="d1">
+          <div><div class="ph-en">Please find enclosed the shipping documents for PI-2026-0418.</div><div class="ph-cn">随函附上 PI-2026-0418 的装运单据。</div></div>
+          <div class="ph-side"><span class="tag tag--formal">偏正式</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d2">
+          <div><div class="ph-en">Enclosed are three originals and three copies of the bill of lading.</div><div class="ph-cn">随函附上提单三正三副。</div></div>
+          <div class="ph-side"><span class="tag tag--formal">偏正式</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d3">
+          <div><div class="ph-en">Please confirm receipt by return email.</div><div class="ph-cn">请回复确认收到。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d4">
+          <div><div class="ph-en">Could you confirm that all five documents are enclosed and correct?</div><div class="ph-cn">请确认五份单据齐全且无误。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d5">
+          <div><div class="ph-en">Please amend the B/L consignee to match the commercial invoice.</div><div class="ph-cn">请将提单收货人改为与商业发票一致。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d6">
+          <div><div class="ph-en">The description should read "LED panel 36W, model BL-P36-40K".</div><div class="ph-cn">品名应为“LED panel 36W, model BL-P36-40K”。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d7">
+          <div><div class="ph-en">The B/L date must be the on board date.</div><div class="ph-cn">提单日期须为装船日期。</div></div>
+          <div class="ph-side"><span class="tag tag--formal">偏正式</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d8">
+          <div><div class="ph-en">Let me check the packing list against the bill of lading.</div><div class="ph-cn">我来核对装箱单与提单。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d9">
+          <div><div class="ph-en">The gross weight on the packing list does not match the B/L.</div><div class="ph-cn">装箱单上的毛重与提单不一致。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d10">
+          <div><div class="ph-en">Please send the corrected draft by 12:00 today.</div><div class="ph-cn">请于今天 12 点前发更正后的提单草稿。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d11">
+          <div><div class="ph-en">The invoice value is USD 12,400.00, FOB Ningbo, Incoterms® 2020.</div><div class="ph-cn">发票金额为 12,400.00 美元，FOB 宁波，Incoterms® 2020。</div></div>
+          <div class="ph-side"><span class="tag tag--formal">偏正式</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d12">
+          <div><div class="ph-en">We will courier the originals today and send you the tracking number.</div><div class="ph-cn">我们今天快递正本并发送快递单号。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+      </div>
+      <div class="phrase-group" data-cat="lc">
+        <h3>信用证与审证 · Letter of Credit</h3>
+        <div class="phrase" data-id="d13">
+          <div><div class="ph-en">We have reviewed L/C No. LC-2026-0418 and request the following amendments.</div><div class="ph-cn">我们已审阅 LC-2026-0418，请做以下修改。</div></div>
+          <div class="ph-side"><span class="tag tag--formal">偏正式</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d14">
+          <div><div class="ph-en">Please extend the latest shipment date to 31 May 2026.</div><div class="ph-cn">请将最迟装运期延至 2026 年 5 月 31 日。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d15">
+          <div><div class="ph-en">Please make the credit available for negotiation in China.</div><div class="ph-cn">请将信用证交单地设在中国议付。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d16">
+          <div><div class="ph-en">The inspection certificate should be issued by an independent inspection company.</div><div class="ph-cn">检验证书应由独立检验机构出具。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d17">
+          <div><div class="ph-en">We cannot accept a certificate signed by the applicant.</div><div class="ph-cn">我们不能接受由开证申请人签署的证书。</div></div>
+          <div class="ph-side"><span class="tag tag--formal">直接</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d18">
+          <div><div class="ph-en">The credit should be irrevocable and available at sight.</div><div class="ph-cn">信用证应为不可撤销即期。</div></div>
+          <div class="ph-side"><span class="tag tag--formal">偏正式</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d19">
+          <div><div class="ph-en">Please add a tolerance of plus or minus 5%.</div><div class="ph-cn">请增加 ±5% 的溢短装公差。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d20">
+          <div><div class="ph-en">We have received your notice of discrepancy dated 24 May.</div><div class="ph-cn">我们已收到贵行 5 月 24 日的拒付/不符点通知。</div></div>
+          <div class="ph-side"><span class="tag tag--formal">偏正式</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d21">
+          <div><div class="ph-en">We are arranging a corrected policy and will represent documents within the credit validity.</div><div class="ph-cn">我们正在安排更正保单，并将在信用证有效期内重新交单。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d22">
+          <div><div class="ph-en">Could you please advise whether the applicant would accept a waiver?</div><div class="ph-cn">请告知开证申请人是否接受不符点弃权？</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d23">
+          <div><div class="ph-en">Please confirm once the amendment is issued.</div><div class="ph-cn">修改证开出后请确认。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d24">
+          <div><div class="ph-en">All other terms remain unchanged.</div><div class="ph-cn">其余条款不变。</div></div>
+          <div class="ph-side"><span class="tag tag--formal">偏正式</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+      </div>
+      <div class="phrase-group" data-cat="booking">
+        <h3>订舱与延误 · Booking & Delays</h3>
+        <div class="phrase" data-id="d25">
+          <div><div class="ph-en">We would like to book one 40HQ from Ningbo to Hamburg.</div><div class="ph-cn">我们想订一个 40HQ，宁波到汉堡。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d26">
+          <div><div class="ph-en">The cargo is non-dangerous: 1,000 pcs, 50 cartons, 480 kg, 1.9 cbm.</div><div class="ph-cn">货物非危险品：1,000 件、50 箱、480 千克、1.9 方。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d27">
+          <div><div class="ph-en">Could you confirm the SI cutoff, VGM cutoff and port closing time?</div><div class="ph-cn">请确认截单、VGM 截止与截关时间？</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d28">
+          <div><div class="ph-en">Please send the booking confirmation or S/O.</div><div class="ph-cn">请发送订舱确认或 S/O。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d29">
+          <div><div class="ph-en">The carrier has rolled our container to the next sailing.</div><div class="ph-cn">船公司将我们的柜子甩到了下一班船。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d30">
+          <div><div class="ph-en">Could you confirm in writing the reason for the rollover?</div><div class="ph-cn">请书面确认甩柜原因？</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d31">
+          <div><div class="ph-en">Please confirm the new vessel, ETD and ETA.</div><div class="ph-cn">请确认新船名、开船与到港时间。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d32">
+          <div><div class="ph-en">Will any detention or storage charges be billed to us?</div><div class="ph-cn">滞箱费与堆存费会向我们收取吗？</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d33">
+          <div><div class="ph-en">Could you send the breakdown before charging?</div><div class="ph-cn">收费前请先发明细？</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d34">
+          <div><div class="ph-en">Is the peak season surcharge included in our quoted rate?</div><div class="ph-cn">旺季附加费是否已含在报价里？</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d35">
+          <div><div class="ph-en">We need the corrected B/L before the SI cutoff.</div><div class="ph-cn">我们需要在截单前拿到更正后的提单。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d36">
+          <div><div class="ph-en">Please treat this as urgent — the vessel closes tomorrow at 12:00.</div><div class="ph-cn">请加急处理——明天 12 点截关。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+      </div>
+      <div class="phrase-group" data-cat="compliance">
+        <h3>商检与认证 · Compliance</h3>
+        <div class="phrase" data-id="d37">
+          <div><div class="ph-en">This model is CE marked and the DoC is on file.</div><div class="ph-cn">该型号有 CE 标志，符合性声明已存档。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d38">
+          <div><div class="ph-en">We hold the LVD, EMC and RoHS test reports for this series.</div><div class="ph-cn">我们保存了该系列的 LVD、EMC 与 RoHS 测试报告。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d39">
+          <div><div class="ph-en">The UL testing is in progress and the report is expected in June.</div><div class="ph-cn">UL 测试进行中，报告预计 6 月出。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d40">
+          <div><div class="ph-en">This model is for 220–240V and is not suitable for the US market.</div><div class="ph-cn">该型号为 220–240V，不适用于美国市场。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d41">
+          <div><div class="ph-en">We can offer the US version, which is UL listed.</div><div class="ph-cn">我们可以提供有 UL 认证的美版。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d42">
+          <div><div class="ph-en">We can share the full test reports under NDA.</div><div class="ph-cn">我们可在签署保密协议后提供完整测试报告。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d43">
+          <div><div class="ph-en">Could you confirm which standards are required for your market?</div><div class="ph-cn">请确认贵市场要求哪些标准？</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d44">
+          <div><div class="ph-en">The label shows model, voltage, wattage, IP rating and batch code.</div><div class="ph-cn">标签上有型号、电压、功率、防护等级与批次号。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d45">
+          <div><div class="ph-en">We can supply the manual in English, French and German.</div><div class="ph-cn">说明书可提供英文、法文与德文本。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d46">
+          <div><div class="ph-en">Please confirm the shipping marks and barcode format before packing.</div><div class="ph-cn">包装前请确认箱唛与条码格式。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d47">
+          <div><div class="ph-en">The certificate is valid for the models listed in the annex.</div><div class="ph-cn">证书对附件所列型号有效。</div></div>
+          <div class="ph-side"><span class="tag tag--formal">偏正式</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d48">
+          <div><div class="ph-en">We cannot issue a certificate for a model we have not tested.</div><div class="ph-cn">未测试的型号我们不能出证。</div></div>
+          <div class="ph-side"><span class="tag tag--formal">直接</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+      </div>
+      <div class="phrase-group" data-cat="claims">
+        <h3>短装破损理赔 · Shortage & Claims</h3>
+        <div class="phrase" data-id="d49">
+          <div><div class="ph-en">We received the container with the seal intact.</div><div class="ph-cn">我们收货时柜封完好。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d50">
+          <div><div class="ph-en">The POD carries the remark "3 cartons damaged — subject to inspection".</div><div class="ph-cn">签收单注明「3 箱破损——待检验」。</div></div>
+          <div class="ph-side"><span class="tag tag--formal">偏正式</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d51">
+          <div><div class="ph-en">We are writing to notify a claim under our policy.</div><div class="ph-cn">我们致函就保单提出索赔通知。</div></div>
+          <div class="ph-side"><span class="tag tag--formal">偏正式</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d52">
+          <div><div class="ph-en">40 pcs are missing from cartons 47–48 of lot 3.</div><div class="ph-cn">第 3 批第 47–48 箱少 40 件。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d53">
+          <div><div class="ph-en">We confirm the shortage is on our side.</div><div class="ph-cn">我们确认短少是我方原因。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d54">
+          <div><div class="ph-en">We can ship the missing 40 pcs free of charge with your next order.</div><div class="ph-cn">我们可在您下批单中免费补发少的 40 件。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d55">
+          <div><div class="ph-en">Alternatively, we can issue a credit note at the invoice value.</div><div class="ph-cn">或者，我们可按发票金额开具贷记单。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d56">
+          <div><div class="ph-en">Please let us know which option you prefer.</div><div class="ph-cn">请告知您倾向哪个方案。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d57">
+          <div><div class="ph-en">We reserve our rights to claim for the cargo damage.</div><div class="ph-cn">我们保留就货损索赔的权利。</div></div>
+          <div class="ph-side"><span class="tag tag--formal">偏正式</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d58">
+          <div><div class="ph-en">Could you send us the seal record and gate-out photos?</div><div class="ph-cn">请提供封条记录与出场照片？</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d59">
+          <div><div class="ph-en">Could you confirm the claim reference and whether a surveyor will be appointed?</div><div class="ph-cn">请确认理赔编号以及是否指派检验人？</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+        <div class="phrase" data-id="d60">
+          <div><div class="ph-en">Attached are the policy, invoice, packing list, B/L, POD and photos.</div><div class="ph-cn">随附保单、发票、装箱单、提单、签收单与照片。</div></div>
+          <div class="ph-side"><span class="tag">中性</span><button class="icon-btn fav-btn" type="button" aria-pressed="false" title="收藏这句">★</button></div>
+        </div>
+      </div>
+
+    </div>
+    <p id="phrase-empty" hidden style="text-align:center;color:var(--color-text-muted);padding:24px 0">没有匹配的句子，换个关键词试试。</p>
+
+<div class="pager">
+  <a href="/docs/templates"><small>上一页</small><strong>← 8 份模板库</strong></a>
+  <a class="next" href="/docs/checklist"><small>下一页</small><strong>10 项检查清单 →</strong></a>
+</div>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="foot-brand">
+          <i class="mark" aria-hidden="true"></i>
+          <b>TRADE ENGLISH</b>
+        </div>
+        <p class="foot-desc">
+          外贸英语学习站。六个主题分别管写（邮件）、见面（展会）、连线（电话会议）、第一封信（开发跟进）、白纸黑字（合同条款）与跨文化分寸；主题七《单证与物流》管「货出去、单回来、钱到账」：七种单证、审证与改证、订舱与延误、商检认证、短装破损与理赔。
+        </p>
+        <p class="foot-note foot-note-tight">
+          视觉规范：power-knowledge.tech 站群通用 8 套主题，与主入口 / LLC 系列一致。
+        </p>
+        <a class="foot-back" href="https://power-knowledge.tech/">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5"></path>
+            <path d="M5 9.5V21h14V9.5"></path>
+          </svg>
+          返回站群入口
+        </a>
+      </div>
+      <div class="foot-col">
+        <h4>章节导航</h4>
+        <div class="foot-links">
+          <a href="/">首页</a>
+          <a href="/docs/">单证与物流</a>
+          <a href="/docs/paperwork">单证清单</a>
+          <a href="/docs/lc">信用证审证</a>
+          <a href="/docs/booking">订舱与延误</a>
+          <a href="/docs/compliance">商检与认证</a>
+          <a href="/docs/claims">短装破损理赔</a>
+          <a href="/docs/templates">模板库</a>
+          <a href="/docs/phrases">句式库</a>
+          <a href="/docs/checklist">检查清单</a>
+          <a href="/docs/quiz">自测</a>
+          <a href="/email/">邮件英语</a>
+          <a href="/contracts/">合同条款</a>
+          <a href="/culture/">跨文化沟通</a>
+          <a href="/outreach/">开发跟进</a>
+          <a href="/glossary/">行业词汇</a>
+          <a href="/docs/#faq">常见问题</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>资料口径</h4>
+        <p class="foot-note">
+          内容基础：单证与物流英语参考《商务英语常用术语释义》《商务英语实战精选》《Guide to Good Business Communications》《英文商务邮件必备表达》与公开的承运、银行与认证规则说明。例句中的公司、船名、单号、金额与日期均为虚构，仅作写法演示。
+        </p>
+        <p class="foot-note">
+          规则提示：提单条款、信用证惯例（UCP 600）、目的港费用与各认证（CE / UKCA / UL / RoHS / REACH / FCC 等）要求会更新，实务请以承运人、开证行、认证机构与进口国最新公告为准；站内内容为写作与沟通参考，不构成法律、合规或运输意见。
+        </p>
+        <h4 class="foot-h-gap">版权</h4>
+        <p class="foot-note">
+          站内例句、模板与讲解文字为作者整理撰写；提及的商标、标准与产品名称归各自权利人所有，仅作说明用途。
+        </p>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <div>
+        <p class="foot-copy">© 2026 外贸英语学习站 · 内容仅供学习与写作参考</p>
+        <div class="foot-beian">
+          <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">苏ICP备2026073104号-1</a>
+          <a href="https://beian.mps.gov.cn/#/query/webSearch?code=32021402005238"
+             target="_blank" rel="noreferrer">
+            <img src="/beian.png" alt="" />苏公网安备32021402005238号
+          </a>
+        </div>
+      </div>
+      <div class="foot-legal-right"><span class="app-version">v1.7.0</span></div>
+    </div>
+    <div class="foot-disclaimer">
+      <p>
+        <b>免责声明：</b>本站为个人非商业性语言学习分享，与任何企业、机构或客户无隶属关系，不代表雇主或第三方立场。
+      </p>
+      <p>
+        站内句式、模板与讲解基于公开资料与个人实务整理，仅供学习与写作参考，不构成商业、法律或合规承诺；
+        因直接套用站内表述导致的商务损失或纠纷，作者不承担责任。
+      </p>
+      <p>
+        站内文字与整理成果著作权归作者所有，转载请注明出处且不得用于商业用途；
+        文中提及的公司名、产品名、标准与商标归各自权利人，仅作技术说明，不代表隶属或背书。如涉第三方权利，请联系删除。
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
