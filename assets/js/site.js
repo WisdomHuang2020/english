@@ -518,6 +518,120 @@
     updateScore();
   })();
 
+  /* ---------- 习语卡片：分类 + 搜索 + 展开 + 收藏 ---------- */
+  (function idioms() {
+    var list = $('#idiom-list');
+    if (!list) return;
+
+    var KEY = 'idioms-fav';
+    var favs = storeJSON(KEY);
+    var activeCat = 'all';
+    var q = '';
+    var onlyFav = false;
+    var allOpen = false;
+
+    var search = $('#idiom-search');
+    var chips = $$('.chip[data-cat]');
+    var favBtn = $('#idiom-only-fav');
+    var allBtn = $('#idiom-toggle-all');
+
+    function apply() {
+      var shown = 0;
+      $$('.idiom-cat', list).forEach(function (group) {
+        var cat = group.getAttribute('data-cat');
+        var catOK = activeCat === 'all' || cat === activeCat;
+        var inner = 0;
+        $$('.idiom-card', group).forEach(function (card) {
+          var id = card.getAttribute('data-id');
+          var text = card.textContent.toLowerCase();
+          var hit = catOK && (!q || text.indexOf(q) >= 0) && (!onlyFav || favs.indexOf(id) >= 0);
+          card.hidden = !hit;
+          if (hit) inner++;
+        });
+        group.hidden = inner === 0;
+        shown += inner;
+      });
+      var empty = $('#idiom-empty');
+      if (empty) empty.hidden = shown !== 0;
+      var count = $('#idiom-count');
+      if (count) count.textContent = shown + ' 张';
+    }
+
+    function setOpen(card, open) {
+      var body = $('.ic-body', card);
+      var btn = $('.ic-more', card);
+      if (!body || !btn) return;
+      body.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      btn.innerHTML = (open ? '收起' : '看释义与例句')
+        + ' <span aria-hidden="true">' + (open ? '▴' : '▾') + '</span>';
+    }
+
+    if (search) {
+      search.addEventListener('input', function () {
+        q = search.value.trim().toLowerCase();
+        apply();
+      });
+    }
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        chips.forEach(function (c) { c.classList.remove('on'); });
+        chip.classList.add('on');
+        activeCat = chip.getAttribute('data-cat');
+        apply();
+      });
+    });
+    if (favBtn) {
+      favBtn.addEventListener('click', function () {
+        onlyFav = !onlyFav;
+        favBtn.classList.toggle('on', onlyFav);
+        favBtn.setAttribute('aria-pressed', String(onlyFav));
+        apply();
+      });
+    }
+    if (allBtn) {
+      allBtn.addEventListener('click', function () {
+        allOpen = !allOpen;
+        allBtn.classList.toggle('on', allOpen);
+        allBtn.setAttribute('aria-pressed', String(allOpen));
+        allBtn.textContent = allOpen ? '全部收起' : '全部展开';
+        $$('.idiom-card', list).forEach(function (card) { setOpen(card, allOpen); });
+      });
+    }
+
+    function paintFav(card) {
+      var btn = $('.fav-btn', card);
+      if (!btn) return;
+      var on = favs.indexOf(card.getAttribute('data-id')) >= 0;
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-pressed', String(on));
+      btn.title = on ? '取消收藏' : '收藏这张卡片';
+    }
+    $$('.idiom-card', list).forEach(paintFav);
+
+    list.addEventListener('click', function (e) {
+      var more = e.target.closest('.ic-more');
+      if (more) {
+        var card = more.closest('.idiom-card');
+        var body = $('.ic-body', card);
+        setOpen(card, body ? body.hidden : true);
+        return;
+      }
+      var fav = e.target.closest('.fav-btn');
+      if (!fav) return;
+      var c2 = fav.closest('.idiom-card');
+      var id = c2.getAttribute('data-id');
+      var i = favs.indexOf(id);
+      if (i >= 0) favs.splice(i, 1); else favs.push(id);
+      storeJSON(KEY, favs);
+      paintFav(c2);
+      toast(i >= 0 ? '已取消收藏' : '已收藏');
+      apply();
+    });
+
+    apply();
+  })();
+
   /* ---------- 章节进度条（内容页顶部细线） ---------- */
   (function readProgress() {
     if (!$('.prose')) return;

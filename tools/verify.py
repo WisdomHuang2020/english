@@ -10,6 +10,7 @@ from html.parser import HTMLParser
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 VERSION = io.open(os.path.join(ROOT, 'tools', 'version.txt'), encoding='utf-8').read().strip()
+SITE = 'https://www.english.power-knowledge.tech'
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 
 PROBLEMS = []
@@ -77,7 +78,7 @@ def path_of(rel):
     if p == '/index':
         return '/'
     if p.endswith('/index'):
-        return p[:-5] + '/'
+        return p[:-6] + '/'
     return p
 
 
@@ -129,8 +130,6 @@ def main():
             if base + '.html' in canon:
                 continue
             if base.startswith('/assets/') or base in ('/beian.png', '/robots.txt', '/sitemap.xml'):
-                if base in ('/robots.txt', '/sitemap.xml'):
-                    continue  # 待补
                 if os.path.isfile(os.path.join(ROOT, base[1:])):
                     continue
                 bad('%s: 静态文件不存在 %s' % (rel, h))
@@ -242,6 +241,69 @@ def main():
         idx = read('index.html')
         if 'href="/%s/"' % name not in idx:
             bad('index.html: 首页缺 /%s/ 入口' % name)
+
+    # 配套资料 · 习语卡片（/idioms/）
+    sp_i = json.load(io.open(os.path.join(ROOT, 'tools', 'spec_idioms.json'), encoding='utf-8'))
+    rel = 'idioms/index.html'
+    if rel not in parsed:
+        bad('缺 %s' % rel)
+    else:
+        s, pr = parsed[rel]
+        ids = re.findall(r'class="idiom-card" data-id="([^"]+)" data-cat="([^"]+)"', s)
+        if len(ids) != sp_i['cards']:
+            bad('%s: 习语卡片 %d != %d' % (rel, len(ids), sp_i['cards']))
+        uniq = [i for i, _ in ids]
+        if len(set(uniq)) != len(uniq):
+            bad('%s: 习语卡片 data-id 重复' % rel)
+        cats = sorted(set(c for _, c in ids))
+        if cats != sorted(sp_i['categories']):
+            bad('%s: 习语分类 %s != %s' % (rel, cats, sorted(sp_i['categories'])))
+        for field in ('ic-def', 'ic-ex', 'ic-ex-cn', 'ic-note'):
+            if s.count('class="%s"' % field) != sp_i['cards']:
+                bad('%s: %s 数 %d != %d' % (rel, field, s.count('class="%s"' % field), sp_i['cards']))
+        if s.count('class="icon-btn fav-btn"') != sp_i['cards']:
+            bad('%s: fav-btn 数 %d != %d' % (rel, s.count('class="icon-btn fav-btn"'), sp_i['cards']))
+        for node in ('id="idiom-search"', 'id="idiom-list"', 'id="idiom-only-fav"',
+                     'id="idiom-toggle-all"', 'id="idiom-empty"', 'id="idiom-count"'):
+            if node not in s:
+                bad('%s: 缺交互节点 %s' % (rel, node))
+        if 'href="/assets/css/idioms.css"' not in s:
+            bad('%s: 缺 idioms.css 引用' % rel)
+        if 'href="/idioms/"' not in read('index.html'):
+            bad('index.html: 首页缺 /idioms/ 入口')
+
+    # robots.txt / sitemap.xml
+    rp = os.path.join(ROOT, 'robots.txt')
+    if not os.path.isfile(rp):
+        bad('缺 robots.txt')
+    else:
+        rs = io.open(rp, encoding='utf-8').read()
+        if ('Sitemap: %s/sitemap.xml' % SITE) not in rs:
+            bad('robots.txt: 缺 Sitemap 行')
+        if 'Disallow: /admin.html' not in rs:
+            bad('robots.txt: 未屏蔽 /admin.html')
+    smp = os.path.join(ROOT, 'sitemap.xml')
+    if not os.path.isfile(smp):
+        bad('缺 sitemap.xml')
+    else:
+        xs = io.open(smp, encoding='utf-8').read()
+        locs = re.findall(r'<loc>([^<]+)</loc>', xs)
+        if len(locs) != len(set(locs)):
+            bad('sitemap.xml: loc 重复')
+        got = set(locs)
+        expected = set()
+        for r in files:
+            if r in ('404.html', 'admin.html'):
+                continue
+            expected.add(SITE + path_of(r))
+        missing = expected - got
+        extra = got - expected
+        if missing:
+            bad('sitemap.xml: 缺 %d 个页面 %s' % (len(missing), sorted(missing)[:4]))
+        if extra:
+            bad('sitemap.xml: 多出 %d 个地址 %s' % (len(extra), sorted(extra)[:4]))
+        if 'noindex' not in read('admin.html'):
+            bad('admin.html: 缺 robots noindex')
 
     print('files=%d version=%s' % (len(files), VERSION))
     for p in PROBLEMS:

@@ -1,0 +1,8 @@
+# 外贸英语学习站 · robots.txt
+# 全站可抓取；后台与 404 页除外。
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin.html
+
+Sitemap: https://www.english.power-knowledge.tech/sitemap.xml
