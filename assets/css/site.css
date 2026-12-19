@@ -398,6 +398,9 @@ td small { display: block; color: var(--color-text-muted); font-size: 12.5px; li
   border-radius: 10px; background: var(--color-surface); margin-bottom: 8px;
 }
 .phrase:hover { border-color: color-mix(in srgb, var(--color-brand-light) 55%, var(--color-border)); }
+/* [hidden] 的 UA display:none 会被上面的 display:grid 覆盖：搜索与「只看收藏」
+   只改了属性、行却没消失（2026-12-19 浏览器验收看到）。显式补回来。 */
+.phrase[hidden], .phrase-group[hidden] { display: none; }
 .phrase .ph-en { font-size: 15px; color: var(--color-text-primary); line-height: 1.65; }
 .phrase .ph-cn { font-size: 13px; color: var(--color-text-muted); margin-top: 3px; }
 .phrase .ph-side { display: flex; gap: 6px; align-items: center; }

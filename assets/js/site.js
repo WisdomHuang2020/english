@@ -247,7 +247,10 @@
     var blocks = $$('[data-template]');
     if (!blocks.length) return;
 
-    var KEY = 'te-tpl-vars';
+    /* 2026-12-19：不同主题的模板变量分开存。工具栏加 data-vars-key 即独立，
+       缺省仍为邮件模板库的 te-tpl-vars（展会模板用 expo-tpl-vars，互不串值）。 */
+    var toolbar = $('.tpl-toolbar');
+    var KEY = (toolbar && toolbar.getAttribute('data-vars-key')) || 'te-tpl-vars';
     var saved = {};
     try { saved = JSON.parse(store(KEY) || '{}') || {}; } catch (e) { saved = {}; }
 
@@ -405,7 +408,9 @@
   (function checklist() {
     var list = $('#checklist');
     if (!list) return;
-    var KEY = 'te-check';
+    /* 2026-12-19：每份清单各记各的。元素上写 data-key 即独立存储，
+       缺省 te-check 保持邮件清单原行为。 */
+    var KEY = list.getAttribute('data-key') || 'te-check';
     var done = storeJSON(KEY);
 
     function sync() {
@@ -452,6 +457,10 @@
     var total = questions.length;
     var answered = {};
     var right = 0;
+    /* 自测的收尾文案按页配置（data-msg-good / ok / low），缺省是邮件主题的口径。 */
+    var msgGood = root.getAttribute('data-msg-good') || '全对。这套句式可以放心抄进邮件了。';
+    var msgOk = root.getAttribute('data-msg-ok') || '基本过关，把错题的说明再看一遍。';
+    var msgLow = root.getAttribute('data-msg-low') || '建议回到「结构与语气」和「句式库」再过一轮。';
 
     function updateScore() {
       var n = Object.keys(answered).length;
@@ -460,9 +469,7 @@
       if (score) score.textContent = right + ' / ' + total;
       if (meta) {
         meta.textContent = n === total
-          ? (right === total ? '全对。这套句式可以放心抄进邮件了。'
-            : right >= total * 0.7 ? '基本过关，把错题的说明再看一遍。'
-              : '建议回到「结构与语气」和「句式库」再过一轮。')
+          ? (right === total ? msgGood : right >= total * 0.7 ? msgOk : msgLow)
           : '已答 ' + n + ' / ' + total + ' 题';
       }
     }
