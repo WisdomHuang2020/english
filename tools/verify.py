@@ -351,23 +351,23 @@ def main():
             if node not in s:
                 bad('glossary/index.html: 缺主题术语节点 %s' % node)
 
-    # 自测页：25 题（邮件 12 + 跨主题综合卷 B 组 13）
+    # 自测页：40 题（邮件 12 + 跨主题综合卷 B 组 13 + 习语术语进阶卷 C 组 15）
     rel = 'practice.html'
     if rel in parsed:
         s, pr = parsed[rel]
         n = s.count('class="quiz-q"')
-        if n != 25:
-            bad('%s: 自测题 %d != 25' % (rel, n))
+        if n != 40:
+            bad('%s: 自测题 %d != 40' % (rel, n))
         qs = re.findall(r'<div class="quiz-q".*?</div>', s, re.S)
         for i, q in enumerate(qs, 1):
             if q.count('data-correct="true"') != 1:
                 bad('%s: 第 %d 题正确项不唯一' % (rel, i))
             if 'class="q-exp"' not in q:
                 bad('%s: 第 %d 题缺解析' % (rel, i))
-        if 'data-q="13"' not in s or 'data-q="25"' not in s:
-            bad('%s: 综合卷题目 13–25 不全' % rel)
-        if '0 / 25' not in s or 'data-msg-good' not in s:
-            bad('%s: 计分口径不是 25 题' % rel)
+        if 'data-q="13"' not in s or 'data-q="25"' not in s or 'data-q="26"' not in s or 'data-q="40"' not in s:
+            bad('%s: 综合卷 / 进阶卷题目编号不全' % rel)
+        if '0 / 40' not in s or 'data-msg-good' not in s:
+            bad('%s: 计分口径不是 40 题' % rel)
 
     # robots.txt / sitemap.xml
     rp = os.path.join(ROOT, 'robots.txt')
