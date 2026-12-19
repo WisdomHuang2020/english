@@ -452,6 +452,14 @@ window.PK_GLOSSARY_NOTES = {
         note: 'Estimated Time of Arrival，预计到达时间：航班、船舶、车辆或货物**预计抵达**目的地的时间，同样**不一定等于实际到达时间**（实际到达看 ATA，Actual Time of Arrival）。它和 ETD 是一对：客户拿 ETA 安排清关、提货、上架与排产，货代拿 ETA 安排到港与派送；一旦甩柜、改船或航班延误，**第一时间更新 ETA** 比道歉更有用。空运写「预计落地 / 到港」，海运写「预计抵港」，陆运写「预计送达」。',
         ex: 'Our forwarder updated the ETA at Hamburg to 25 June after the rollover; please arrange customs clearance accordingly.',
       },
+      {
+        cat: 'Bussiness',
+        en: 'Milestone',
+        cn: '里程碑 / 关键节点',
+        tag: '项目',
+        note: '项目或订单执行中的**关键节点**（打样、封样、试产、量产、验货、出货等），也是项目管理里衡量进度的标志性事件。外贸语境常有两层意思：一是**进度里程碑**（project / production milestones），用来说清「到某天应该到哪一步」，如 design freeze、golden sample approval、pilot run、mass production、shipment；二是**付款里程碑**（payment milestones），把货款拆到几个节点收，如 T/T 30% 定金、70% 发货前或见提单副本付清。常用搭配：reach / hit / meet a milestone（达成节点）、miss / slip a milestone（节点推迟）、milestone schedule（节点计划表）、key milestone（关键节点）。注意它和 deadline（硬性截止期限，晚了要担责）、deliverable（交付物，是「东西」而不是「时间点」）不是一回事。',
+        ex: 'Per the project schedule, the key milestones are: golden sample approval by 15 March, pilot run by 10 April, and mass production by 30 April. Payment: 30% deposit on order, 70% at the shipment milestone against copy of B/L.',
+      },
     ],
   },
 
