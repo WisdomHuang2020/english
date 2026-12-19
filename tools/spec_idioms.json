@@ -1,4 +1,11 @@
 {
-  "cards": 42,
-  "categories": ["deal", "time", "risk", "talk", "money", "people"]
+  "cards": 60,
+  "categories": [
+    "deal",
+    "time",
+    "risk",
+    "talk",
+    "money",
+    "people"
+  ]
 }
