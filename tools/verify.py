@@ -272,6 +272,65 @@ def main():
         if 'href="/idioms/"' not in read('index.html'):
             bad('index.html: 首页缺 /idioms/ 入口')
 
+    # 跨主题总库（/library/）
+    sp_l = json.load(io.open(os.path.join(ROOT, 'tools', 'spec_library.json'), encoding='utf-8'))
+    for pg in sp_l['pages']:
+        if ('library/%s.html' % pg) not in parsed:
+            bad('缺 library/%s.html' % pg)
+    src_pids = []
+    src_tpls = 0
+    for d in ('email', 'expo', 'calls', 'outreach', 'contracts', 'culture', 'docs'):
+        s_src = read(d + '/phrases.html')
+        src_pids += re.findall(r'class="phrase" data-id="([^"]+)"', s_src)
+        t_src = os.path.join(ROOT, d, 'templates.html')
+        if os.path.isfile(t_src):
+            src_tpls += read(d + '/templates.html').count('class="tpl"')
+    rel = 'library/phrases.html'
+    if rel in parsed:
+        s, pr = parsed[rel]
+        ids = re.findall(r'class="phrase" data-id="([^"]+)"', s)
+        if len(ids) != sp_l['phrases'] or len(ids) != len(src_pids):
+            bad('%s: 句式 %d != %d / 源页 %d' % (rel, len(ids), sp_l['phrases'], len(src_pids)))
+        if ids != src_pids:
+            bad('%s: 句式 id 或顺序与主题页不一致' % rel)
+        groups = re.findall(r'class="phrase-group lib-group" data-cat="([^"]+)"', s)
+        if len(groups) != sp_l['themes'] or len(set(groups)) != sp_l['themes']:
+            bad('%s: 主题分组 %d != %d' % (rel, len(groups), sp_l['themes']))
+        chips = re.findall(r'class="chip[^"]*" type="button" data-cat="([^"]+)"', s)
+        if len(chips) != sp_l['themes'] + 1:
+            bad('%s: 主题 chip %d != %d' % (rel, len(chips), sp_l['themes'] + 1))
+        for node in ('id="phrase-search"', 'id="phrase-list"', 'id="only-fav"',
+                     'id="phrase-count"', 'id="phrase-empty"'):
+            if node not in s:
+                bad('%s: 缺交互节点 %s' % (rel, node))
+        if 'src="/assets/js/library.js"' not in s or 'href="/assets/css/library.css"' not in s:
+            bad('%s: 缺 library.js / library.css 引用' % rel)
+    rel = 'library/templates.html'
+    if rel in parsed:
+        s, pr = parsed[rel]
+        n = s.count('class="tpl lib-tpl" data-template')
+        if n != sp_l['templates'] or n != src_tpls:
+            bad('%s: 模板 %d != %d / 源页 %d' % (rel, n, sp_l['templates'], src_tpls))
+        groups = re.findall(r'class="lib-tpl-group" data-theme="([^"]+)"', s)
+        if len(groups) != sp_l['tpl_themes'] or len(set(groups)) != sp_l['tpl_themes']:
+            bad('%s: 模板主题分组 %d != %d' % (rel, len(groups), sp_l['tpl_themes']))
+        if s.count('data-lib-toggle') != sp_l['templates'] or s.count('data-copy=""') != sp_l['templates']:
+            bad('%s: 展开/复制按钮数 != %d' % (rel, sp_l['templates']))
+        for node in ('id="lib-tpl-search"', 'id="lib-tpl-list"', 'id="lib-tpl-count"', 'id="lib-tpl-empty"'):
+            if node not in s:
+                bad('%s: 缺交互节点 %s' % (rel, node))
+        if 'src="/assets/js/library.js"' not in s or 'href="/assets/css/library.css"' not in s:
+            bad('%s: 缺 library.js / library.css 引用' % rel)
+    rel = 'library/index.html'
+    if rel in parsed:
+        s, pr = parsed[rel]
+        if 'href="/library/phrases"' not in s or 'href="/library/templates"' not in s:
+            bad('%s: 缺两个总库入口' % rel)
+        if s.count('<tr>') < sp_l['themes']:
+            bad('%s: 主题家底表不足 %d 行' % (rel, sp_l['themes']))
+    if 'href="/library/"' not in read('index.html'):
+        bad('index.html: 首页缺 /library/ 入口')
+
     # 自测页：25 题（邮件 12 + 跨主题综合卷 B 组 13）
     rel = 'practice.html'
     if rel in parsed:

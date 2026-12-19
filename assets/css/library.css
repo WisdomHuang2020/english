@@ -1,0 +1,62 @@
+/* ==========================================================================
+   跨主题总库（/library/）专用补充样式
+   —— 句式行、模板卡、筛选 chip、搜索框沿用 site.css；这里只加总库的分组标题、
+      模板折叠态与主题计数。
+   ========================================================================== */
+
+/* 主题分组标题：主题名 + 条数 + 回主题页链接 */
+.lib-group > h3,
+.lib-tpl-group > h3 {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px;
+  margin: 0 0 10px;
+  font-size: 14px; font-weight: 800; letter-spacing: 0;
+  text-transform: none; color: var(--color-text-primary);
+}
+.lib-group > h3 span,
+.lib-tpl-group > h3 span {
+  font-size: 12px; font-weight: 600; color: var(--color-text-muted);
+}
+.lib-group > h3 a,
+.lib-tpl-group > h3 a {
+  margin-left: auto;
+  font-size: 12px; font-weight: 700; white-space: nowrap;
+  color: var(--color-brand-light); text-decoration: none;
+}
+.lib-group > h3 a:hover,
+.lib-tpl-group > h3 a:hover { text-decoration: underline; }
+
+.lib-tpl-group { margin-bottom: 26px; }
+
+/* 模板总库：默认只露标题行，点「展开全文」再出 pre 与 note */
+.lib-tpl > pre,
+.lib-tpl > .mail-note { display: none; }
+.lib-tpl.open > pre { display: block; }
+.lib-tpl.open > .mail-note { display: block; }
+.lib-tpl.open > pre { max-height: 440px; }
+
+/* 筛选隐藏态（.tpl 没有 display 覆盖问题，但统一补上更稳） */
+.lib-tpl[hidden],
+.lib-tpl-group[hidden] { display: none !important; }
+
+/* chip 里的条数 */
+#lib-phrase-filters .chip b,
+#lib-tpl-filters .chip b {
+  margin-left: 2px; font-size: 11.5px; font-weight: 800; opacity: .72;
+}
+#lib-phrase-filters .chip.on b,
+#lib-tpl-filters .chip.on b { opacity: .95; }
+
+/* 总库首页：入口卡里的 code 与表格链接 */
+.prose code,
+.lib-index code,
+.shell code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px; padding: 1px 5px; border-radius: 5px;
+  background: var(--color-surface-elevated); border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+}
+
+@media (max-width: 480px) {
+  .lib-group > h3 a,
+  .lib-tpl-group > h3 a { margin-left: 0; }
+}

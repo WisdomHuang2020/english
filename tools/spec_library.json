@@ -1,0 +1,16 @@
+{
+  "pages": ["index", "phrases", "templates"],
+  "phrases": 610,
+  "templates": 78,
+  "themes": 7,
+  "tpl_themes": 6,
+  "theme_counts": {
+    "email": {"phrases": 200, "templates": 26},
+    "expo": {"phrases": 80, "templates": 12},
+    "calls": {"phrases": 90, "templates": 12},
+    "outreach": {"phrases": 70, "templates": 12},
+    "contracts": {"phrases": 60, "templates": 8},
+    "culture": {"phrases": 50, "templates": 0},
+    "docs": {"phrases": 60, "templates": 8}
+  }
+}
