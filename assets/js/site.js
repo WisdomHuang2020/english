@@ -420,9 +420,11 @@
       });
       var bar = $('#check-bar');
       var txt = $('#check-text');
+      /* 2026-12-19：完成时的那句收尾文案按页配置（data-done），缺省仍是邮件清单口径。 */
+      var doneNote = list.getAttribute('data-done') || '可以发了';
       var n = done.length;
       if (bar) bar.style.width = Math.round((n / boxes.length) * 100) + '%';
-      if (txt) txt.textContent = n + ' / ' + boxes.length + ' 项已确认' + (n === boxes.length ? ' · 可以发了' : '');
+      if (txt) txt.textContent = n + ' / ' + boxes.length + ' 项已确认' + (n === boxes.length ? ' · ' + doneNote : '');
     }
 
     list.addEventListener('change', function (e) {

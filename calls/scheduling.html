@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>预约、改期与提醒 · 电话与视频会议 · 外贸英语学习站</title>
+<meta name="description" content="跟海外客户约电话会议：时区三件套与对照表、夏令时切换、二选一时段、日历邀请四件、改期三步与提醒节奏，附一组中式纠错。" />
+<link rel="canonical" href="https://www.english.power-knowledge.tech/calls/scheduling" />
+<meta name="theme-color" content="#0a0a0a" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f766e'/><path d='M9 13v10M23 13v10M9 18h14' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/></svg>" />
+<script>
+  (function () {
+    var IDS = ['dark-teal', 'blue', 'navy-tech', 'graphite', 'warm-paper', 'forest', 'indigo', 'sea-salt'];
+    var BG = { 'dark-teal': '#0a0a0a', blue: '#f6f7f9', 'navy-tech': '#0b1a2b', graphite: '#f2f3f5', 'warm-paper': '#faf6ed', forest: '#0c1712', indigo: '#f6f5fc', 'sea-salt': '#eef7f7' };
+    try {
+      var q = new URLSearchParams(location.search).get('theme');
+      var v = IDS.indexOf(q) >= 0 ? q : localStorage.getItem('pk-theme');
+      if (IDS.indexOf(v) >= 0) {
+        document.documentElement.dataset.theme = v;
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m && BG[v]) m.setAttribute('content', BG[v]);
+      }
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="/assets/css/theme-vars.css" />
+<link rel="stylesheet" href="/assets/css/theme-switcher.css" />
+<link rel="stylesheet" href="/assets/css/header.css" />
+<link rel="stylesheet" href="/assets/css/footer.css" />
+<link rel="stylesheet" href="/assets/css/site.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="外贸英语学习站首页">
+      <i class="mark" aria-hidden="true"></i>
+      <span class="brand-text">
+        <span class="brand-en">TRADE ENGLISH</span>
+        <span class="brand-sub">外贸英语 · 电话会议</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navlinks">目录 ▾</button>
+    <nav class="navlinks" id="navlinks" aria-label="主导航">
+      <a href="/">首页</a>
+      <a href="/calls/" data-topic="calls">电话会议</a>
+      <a href="/calls/templates">模板库</a>
+      <a href="/calls/phrases">句式库</a>
+      <a href="/email/">邮件英语</a>
+      <a href="/expo/">展会英语</a>
+      <a href="/glossary/">行业词汇</a>
+      <a href="/calls/checklist">检查清单</a>
+      <a href="/calls/quiz">自测</a>
+    </nav>
+    <a class="group-entry" href="https://power-knowledge.tech/">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path>
+        <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+      </svg>
+      站群入口
+    </a>
+    <div id="pk-theme-switcher"></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="shell">
+    <div class="content-grid">
+      <aside class="toc" aria-label="本页目录">
+        <h4>本页目录</h4>
+        <a href="#zones">时区三件套</a>
+        <a href="#slots">二选一时段</a>
+        <a href="#invite">日历邀请四件</a>
+        <a href="#dst">夏令时</a>
+        <a href="#reschedule">改期与提醒</a>
+        <a href="#errors">中式纠错</a>
+        <a class="toc-back" href="/calls/">← 主题首页</a>
+      </aside>
+
+      <article class="prose">
+        <p class="eyebrow">模块 03 · 预约、改期与提醒</p>
+        <h1 style="font-size:clamp(26px,3.2vw,34px);margin-bottom:12px">预约、改期与提醒</h1>
+        <p style="font-size:16.5px">
+          跨时区约会议，一半的麻烦不在英文，而在「几点」和「哪一天」。客户说 <span class="en">Tuesday 10:00</span>，
+          你脑子里要同时算出两边时间、写清偏移、发出日历邀请，还要在改期时不让对方觉得被打扰。
+          这一页给一套<strong>不会再约错</strong>的做法。
+        </p>
+
+        <h2 id="zones"><span class="num">01</span>时区三件套：写偏移、写双方时间、带时区邀请</h2>
+        <p>
+          只写「上午十点」或「柏林时间」是最常见的坑。三件事同时做到，双方都不会算错：
+          <strong>① 写偏移</strong>（CET / CEST / ET / PT）→ <strong>② 写双方时间</strong> → <strong>③ 日历邀请自带时区</strong>。
+        </p>
+        <p>
+          例：<span class="en">10:00 CET is 17:00 in Shenzhen — I'll send a calendar invite.</span>
+          一句话里既有当地时刻，又换算成自己的时间；客户不用拿计算器，你也不会半夜上线。
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>客户在</th><th>当地写法</th><th>与深圳（UTC+8）差</th><th>当地 10:00 = 深圳</th></tr></thead>
+            <tbody>
+              <tr><td>德国 · 冬令时</td><td>CET (UTC+1)</td><td>7 小时</td><td><b>17:00</b></td></tr>
+              <tr><td>德国 · 夏令时</td><td>CEST (UTC+2)</td><td>6 小时</td><td><b>16:00</b></td></tr>
+              <tr><td>英国 · 冬 / 夏</td><td>GMT (UTC+0) / BST (UTC+1)</td><td>8 / 7 小时</td><td><b>18:00 / 17:00</b></td></tr>
+              <tr><td>美国东岸 · 冬 / 夏</td><td>EST (UTC−5) / EDT (UTC−4)</td><td>13 / 12 小时</td><td><b>23:00 / 22:00</b></td></tr>
+              <tr><td>美国西岸 · 冬 / 夏</td><td>PST (UTC−8) / PDT (UTC−7)</td><td>16 / 15 小时</td><td><b>次日 02:00 / 当日 01:00</b></td></tr>
+              <tr><td>海湾（迪拜）</td><td>GST (UTC+4)</td><td>4 小时</td><td><b>14:00</b></td></tr>
+              <tr><td>新加坡</td><td>SGT (UTC+8)</td><td>0</td><td><b>10:00</b></td></tr>
+              <tr><td>日本</td><td>JST (UTC+9)</td><td>1 小时</td><td><b>11:00</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout callout--tip">
+          <span class="co-title">迪拜、新加坡、日本不实行夏令时</span>
+          东南亚（新加坡、马来西亚、泰国、越南、印尼等）与海湾地区全年不变；日本也不变。
+          所以跟欧洲、美国客户约时间要问一句夏令时，跟东南亚客户不用。
+        </div>
+
+        <h2 id="slots"><span class="num">02</span>二选一时段：把「你什么时候方便」变成一道二选一</h2>
+        <p>
+          <span class="en">What time works for you?</span> 看似客气，实际把排日程的工作丢回给了客户，回信率通常很低。
+          给两个具体时段，客户只要选 A 或 B：
+        </p>
+        <ul>
+          <li><span class="en">Would Tuesday 10:00 CET or Wednesday 14:00 CET suit you better?</span></li>
+          <li><span class="en">Could we book 30 minutes for a call on Thursday?</span>——同时把时长说清。</li>
+          <li>两个时段最好<strong>都落在双方工作时间内</strong>：欧洲客户约深圳下午 16:00–17:00（CET 上午 9:00–10:00）；美国东岸给深圳 21:00–22:00 或对方清早。</li>
+          <li>对方日程紧就降门槛：<span class="en">If your calendar is tight, would a 15-minute call be easier?</span></li>
+          <li>两边都不合适时把决定权还回去，但只还一半：<span class="en">If that time doesn't suit, let me know two windows and I'll work around them.</span></li>
+        </ul>
+
+        <h2 id="invite"><span class="num">03</span>日历邀请四件：让邀请自己说清一切</h2>
+        <p>
+          会议链接发出去之后，你唯一该做的事是<strong>让对方点一下接受</strong>——
+          <span class="en">Could you accept the invite so I know the time is blocked?</span>
+          但前提是邀请本身四件齐全：
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>要素</th><th>怎么写</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><b>标题</b></td><td>议题 + 对方名，如 <span class="en">36W panel quotation — call with Mr. Weber</span>（标题里别只写 Meeting）</td></tr>
+              <tr><td>2</td><td><b>时段</b></td><td>起止时间 + 时区；跨区会议在正文再写一遍双方时间</td></tr>
+              <tr><td>3</td><td><b>平台与链接</b></td><td><span class="en">Do you prefer Zoom, Teams, or a normal phone call?</span> 确认后附链接与拨入号</td></tr>
+              <tr><td>4</td><td><b>议程</b></td><td>3 项以内，每项配时间：报价 10 分钟 / 交期 10 分钟 / 问答 10 分钟</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          邀请发出后当天补一句：<span class="en">I've sent the link and the agenda — could you accept it so I know the time is blocked?</span>
+          有议程的会，客户到场率明显更高，也少一半「开场先闲聊五分钟」的消耗。
+        </p>
+
+        <h2 id="dst"><span class="num">04</span>夏令时：每年两次的集体翻车</h2>
+        <p>
+          欧盟在 <strong>3 月最后一个周日</strong>切到夏令时（CEST，UTC+2），<strong>10 月最后一个周日</strong>切回（CET，UTC+1）；
+          美国在 <strong>3 月第二个周日</strong>切夏令时、<strong>11 月第一个周日</strong>切回。
+          切换当天与之后一周最容易约错——因为你的邮件里写的还是上一季的偏移。
+        </p>
+        <ul>
+          <li>切换前后两周，<strong>邮件里一律写 CEST / CET</strong>，别只写「柏林时间」。</li>
+          <li>写清换算结果：<span class="en">The EU switches to summer time on the last Sunday of March — after that, 10:00 CEST is 16:00 here.</span></li>
+          <li>已经发出去的日历邀请<strong>看的是时区属性，不是文字</strong>：带时区的邀请会自动跟着调整，但你在正文手写的「17:00 深圳」不会变——所以要重发一句更新。</li>
+          <li>跟美国客户约早会尤其注意：对方切完夏令时，深圳的对应时间会提前一小时，原本的 23:00 变成 22:00。</li>
+        </ul>
+
+        <h2 id="reschedule"><span class="num">05</span>改期三步，与提醒节奏</h2>
+        <p>客户临时改时间，多数时候不是不重视，而是日程真的撞了。改期只有三步：</p>
+        <div class="steps">
+          <div class="step">
+            <div>
+              <h3>先接住情绪</h3>
+              <p><span class="en">No problem at all.</span> 不写 <span class="en">Hope you can understand</span>，也不道歉三次——把普通改期说得像事故，反而让对方有负担。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div>
+              <h3>给新时段，而不是问「你什么时候方便」</h3>
+              <p><span class="en">Would Thursday 15:00 CET work instead?</span> 一次给一个具体时段；不确定就再给二选一。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div>
+              <h3>给一个保留动作</h3>
+              <p><span class="en">I'll hold the samples for you.</span> / <span class="en">I'll keep the slot for the 36W quotation.</span> 让改期看起来只是往后挪，不是取消。</p>
+            </div>
+          </div>
+        </div>
+        <p>自己这边被动改期也一样： <span class="en">Something has come up — could we move our call to Friday 11:00 CET?</span>
+          主动给新时间，别只说 <span class="en">Can we change the time?</span>。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>什么时候</th><th>发什么</th><th>示例</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><b>D-1 提醒</b></td>
+                <td>一句 + 链接，不重复议程</td>
+                <td><span class="en">Just a reminder about our call tomorrow at 10:00 CET — here's the link again.</span></td>
+              </tr>
+              <tr>
+                <td><b>D 当天提前 10 分钟</b></td>
+                <td>对方没动静再提醒一次</td>
+                <td><span class="en">We're on in 10 minutes — shall I call you, or will you join the link?</span></td>
+              </tr>
+              <tr>
+                <td><b>过了 10 分钟仍联系不上</b></td>
+                <td>留言 + 约下一次，不连打</td>
+                <td><span class="en">I'll call you at 10:00 CET — if I can't reach you, I'll try once more at 10:15.</span></td>
+              </tr>
+              <tr>
+                <td><b>每周例会</b></td>
+                <td>固定时段做成周期邀请</td>
+                <td><span class="en">Could we keep this slot and make it a weekly 20-minute check-in?</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="errors"><span class="num">06</span>中式纠错：约时间最常写的一句</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>别写 / 别说</th><th>改成</th><th>为什么</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span class="bad">I want to make an appointment with you.</span></td>
+                <td><span class="good">Could I book 30 minutes with you on Thursday?</span></td>
+                <td>电话里约时间用 <span class="en">book a call / 30 minutes</span>；<span class="en">make an appointment</span> 像挂号看诊</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          顺便说一句：<span class="en">I'm in Shenzhen (UTC+8), so I'll write the time zone in every email.</span>
+          把这句话发在第一次约会议时，后面每一封都不容易被算错。
+        </p>
+
+        <div class="pager">
+          <a href="/calls/clarity"><small>上一页</small><strong>← 听不清 / 听不懂</strong></a>
+          <a class="next" href="/calls/meeting"><small>下一页</small><strong>视频会议 →</strong></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="foot-brand">
+          <i class="mark" aria-hidden="true"></i>
+          <b>TRADE ENGLISH</b>
+        </div>
+        <p class="foot-desc">
+          外贸英语学习站。主题一《邮件英语》管写，主题二《展会与客户拜访》管面对面，主题三《电话与视频会议》管隔着线路的实时沟通：把开场、听辨确认、时区预约、会议控场、纪要与故障应对拆成能直接用的话术、模板和清单。
+        </p>
+        <p class="foot-note foot-note-tight">
+          视觉规范：power-knowledge.tech 站群通用 8 套主题，与主入口 / LLC 系列一致。
+        </p>
+        <a class="foot-back" href="https://power-knowledge.tech/">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5"></path>
+            <path d="M5 9.5V21h14V9.5"></path>
+          </svg>
+          返回站群入口
+        </a>
+      </div>
+      <div class="foot-col">
+        <h4>章节导航</h4>
+        <div class="foot-links">
+          <a href="/">首页</a>
+          <a href="/calls/">电话与视频会议</a>
+          <a href="/calls/framework">通话框架</a>
+          <a href="/calls/clarity">听辨确认</a>
+          <a href="/calls/scheduling">预约与提醒</a>
+          <a href="/calls/meeting">视频会议</a>
+          <a href="/calls/minutes">纪要与待办</a>
+          <a href="/calls/trouble">故障与难局</a>
+          <a href="/calls/templates">模板库</a>
+          <a href="/calls/phrases">句式库</a>
+          <a href="/calls/checklist">检查清单</a>
+          <a href="/calls/quiz">自测</a>
+          <a href="/email/">邮件英语</a>
+          <a href="/expo/">展会英语</a>
+          <a href="/glossary/">行业词汇</a>
+          <a href="/calls/#faq">常见问题</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>资料口径</h4>
+        <p class="foot-note">
+          内容基础：电话与会议口语参考《商务英语口语王》《商务英语实战精选》《Talk English》；商务书面与会议礼节参考《Guide to Good Business Communications》。例句中的公司、人名、号码、价格与单号均为虚构，仅作写法演示。
+        </p>
+        <p class="foot-note">
+          时区与夏令时以欧盟、美国现行规则为例（CET/CEST、ET/PT），实际切换日期以当地公告为准；会议平台（Zoom / Teams 等）界面用语以各平台说明为准。
+        </p>
+        <h4 class="foot-h-gap">版权</h4>
+        <p class="foot-note">
+          站内例句、模板与讲解文字为作者整理撰写；提及的商标、标准与产品名称归各自权利人所有，仅作说明用途。
+        </p>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <div>
+        <p class="foot-copy">© 2026 外贸英语学习站 · 内容仅供学习与写作参考</p>
+        <div class="foot-beian">
+          <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">苏ICP备2026073104号-1</a>
+          <a href="https://beian.mps.gov.cn/#/query/webSearch?code=32021402005238"
+             target="_blank" rel="noreferrer">
+            <img src="/beian.png" alt="" />苏公网安备32021402005238号
+          </a>
+        </div>
+      </div>
+      <div class="foot-legal-right"><span class="app-version">v1.3.0</span></div>
+    </div>
+    <div class="foot-disclaimer">
+      <p>
+        <b>免责声明：</b>本站为个人非商业性语言学习分享，与任何企业、机构或客户无隶属关系，不代表雇主或第三方立场。
+      </p>
+      <p>
+        站内句式、模板与讲解基于公开资料与个人实务整理，仅供学习与写作参考，不构成商业、法律或合规承诺；
+        因直接套用站内表述导致的商务损失或纠纷，作者不承担责任。
+      </p>
+      <p>
+        站内文字与整理成果著作权归作者所有，转载请注明出处且不得用于商业用途；
+        文中提及的公司名、产品名、标准与商标归各自权利人，仅作技术说明，不代表隶属或背书。如涉第三方权利，请联系删除。
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
