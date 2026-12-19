@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>开发跟进情景自测 · 外贸英语学习站</title>
+<meta name="description" content="8 道客户开发与跟进情景单选题：开场、主题行、请求、跟进、二选一、价格异议、已有供应商、转介绍，选完立刻判定并给解析。" />
+<link rel="canonical" href="https://www.english.power-knowledge.tech/outreach/quiz" />
+<meta name="theme-color" content="#0a0a0a" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f766e'/><path d='M9 13v10M23 13v10M9 18h14' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/></svg>" />
+<script>
+  (function () {
+    var IDS = ['dark-teal', 'blue', 'navy-tech', 'graphite', 'warm-paper', 'forest', 'indigo', 'sea-salt'];
+    var BG = { 'dark-teal': '#0a0a0a', blue: '#f6f7f9', 'navy-tech': '#0b1a2b', graphite: '#f2f3f5', 'warm-paper': '#faf6ed', forest: '#0c1712', indigo: '#f6f5fc', 'sea-salt': '#eef7f7' };
+    try {
+      var q = new URLSearchParams(location.search).get('theme');
+      var v = IDS.indexOf(q) >= 0 ? q : localStorage.getItem('pk-theme');
+      if (IDS.indexOf(v) >= 0) {
+        document.documentElement.dataset.theme = v;
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m && BG[v]) m.setAttribute('content', BG[v]);
+      }
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="/assets/css/theme-vars.css" />
+<link rel="stylesheet" href="/assets/css/theme-switcher.css" />
+<link rel="stylesheet" href="/assets/css/header.css" />
+<link rel="stylesheet" href="/assets/css/footer.css" />
+<link rel="stylesheet" href="/assets/css/site.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="外贸英语学习站首页">
+      <i class="mark" aria-hidden="true"></i>
+      <span class="brand-text">
+        <span class="brand-en">TRADE ENGLISH</span>
+        <span class="brand-sub">外贸英语 · 客户开发</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navlinks">目录 ▾</button>
+    <nav class="navlinks" id="navlinks" aria-label="主导航">
+      <a href="/">首页</a>
+      <a href="/outreach/" data-topic="outreach">开发跟进</a>
+      <a href="/outreach/templates">模板库</a>
+      <a href="/outreach/phrases">句式库</a>
+      <a href="/email/">邮件英语</a>
+      <a href="/calls/">电话会议</a>
+      <a href="/expo/">展会英语</a>
+      <a href="/outreach/checklist">检查清单</a>
+      <a href="/outreach/quiz">自测</a>
+    </nav>
+    <a class="group-entry" href="https://power-knowledge.tech/">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path>
+        <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+      </svg>
+      站群入口
+    </a>
+    <div id="pk-theme-switcher"></div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" style="padding:52px 0 24px">
+    <div class="shell">
+      <p class="eyebrow">开发跟进情景自测 · 8 题</p>
+      <h1 style="font-size:clamp(26px,3.4vw,38px)">八个开发瞬间，看看你会怎么写</h1>
+      <p class="lead">
+        每题一个真实场景——第一封怎么写、D3 怎么跟、被拒怎么接、什么时候要转介绍。选完立刻判定并给解析。错的题比对题有用：那就是你下一封开发信里会踩的坑。
+      </p>
+    </div>
+  </section>
+
+  <div class="shell" style="padding-bottom:64px">
+    <div class="scorebar">
+      <b id="score">0 / 8</b>
+      <span id="score-meta">已答 0 / 8 题</span>
+      <button class="btn btn--ghost btn--sm" type="button" id="quiz-reset" style="margin-left:auto">重做</button>
+    </div>
+
+    <div class="grid grid--2" style="align-items:start">
+      <div id="quiz" style="grid-column:1 / -1" data-msg-good="全对。三行法则、跟进节奏和留门这三件事，你已经可以放心上手了。" data-msg-ok="基本过关，把错题的说明再看一遍，尤其是被拒和转介绍那两题。" data-msg-low="建议回到「三行法则」和「跟进节奏」再过一轮，再回来做一次。">
+
+        <div class="quiz-q" data-q="1">
+          <h3>01</h3>
+          <p class="q-hint">开场 · 第一行</p>
+          <p class="q-stem">你只有 30 秒让对方读下去。下面哪个开场最合适？</p>
+          <button class="opt" type="button" data-correct="false">We are a leading LED manufacturer with 20 years of experience.</button>
+          <button class="opt" type="button" data-correct="true">I noticed Weber Retail's new outdoor range does not include a 36W panel — that is the one we make.</button>
+          <button class="opt" type="button" data-correct="false">Dear Sir or Madam, we would like to establish business relations with you.</button>
+          <button class="opt" type="button" data-correct="false">Greetings from China! Please check our catalog attached.</button>
+          <p class="q-exp" hidden>第一行只做一件事：证明<strong>你研究过他</strong>。具体到对方的产品线与你的关系，比任何公司介绍都有效。</p>
+        </div>
+        <div class="quiz-q" data-q="2">
+          <h3>02</h3>
+          <p class="q-hint">主题行</p>
+          <p class="q-stem">下面哪个主题行最可能被打开？</p>
+          <button class="opt" type="button" data-correct="false">Cooperation / Business Proposal</button>
+          <button class="opt" type="button" data-correct="false">RE: YOUR COMPANY — BIG DISCOUNT!!!</button>
+          <button class="opt" type="button" data-correct="true">36W panel for Weber Retail's outdoor range</button>
+          <button class="opt" type="button" data-correct="false">Hello from a LED factory</button>
+          <p class="q-exp" hidden>主题行 = <strong>产品 + 对方公司</strong>，60 字符以内、无感叹号。泛泛的 Cooperation 每个供应商都写，等于没写。</p>
+        </div>
+        <div class="quiz-q" data-q="3">
+          <h3>03</h3>
+          <p class="q-hint">第一封的请求</p>
+          <p class="q-stem">三行法则的最后一行，下面哪个最合格？</p>
+          <button class="opt" type="button" data-correct="false">Please send us your inquiry as soon as possible.</button>
+          <button class="opt" type="button" data-correct="true">Would it be useful if I sent a one-page spec sheet? It takes 30 seconds to read.</button>
+          <button class="opt" type="button" data-correct="false">Please find attached 12 pages of our catalog.</button>
+          <button class="opt" type="button" data-correct="false">We look forward to your reply.</button>
+          <p class="q-exp" hidden>低门槛请求 = 对方回一句就能做到的小事。问「要不要看」比「请发询盘」容易回；附件留到对方点头之后。</p>
+        </div>
+        <div class="quiz-q" data-q="4">
+          <h3>04</h3>
+          <p class="q-hint">跟进 D3</p>
+          <p class="q-stem">首封发出 3 天没有回复，下面哪封跟进最合适？</p>
+          <button class="opt" type="button" data-correct="false">Just following up on my last email. Did you receive it?</button>
+          <button class="opt" type="button" data-correct="true">One quick update with something useful: a German chain cut lighting cost about 15% after switching to our 36W panel.</button>
+          <button class="opt" type="button" data-correct="false">Sorry to bother you again and again. Please reply.</button>
+          <button class="opt" type="button" data-correct="false">We have not heard from you. Why?</button>
+          <p class="q-exp" hidden>D3 必须带<strong>上一封没有的新信息</strong>。「收到我的邮件了吗」只让对方感到被催；道歉和质问都不合适。</p>
+        </div>
+        <div class="quiz-q" data-q="5">
+          <h3>05</h3>
+          <p class="q-hint">跟进 D14</p>
+          <p class="q-stem">D14 那封你只想让对方回一个字。哪个问法最容易得到回复？</p>
+          <button class="opt" type="button" data-correct="false">Please give us your decision by Friday.</button>
+          <button class="opt" type="button" data-correct="true">Should I keep the 36W price open, or hold off until your next buying cycle?</button>
+          <button class="opt" type="button" data-correct="false">When will you place the order?</button>
+          <button class="opt" type="button" data-correct="false">Are you interested in our products?</button>
+          <p class="q-exp" hidden>二选一问题 + 「回一个字就行」= 回复成本最低。而且两个答案对你有用：一个继续谈，一个留到下次，对话都不会断。</p>
+        </div>
+        <div class="quiz-q" data-q="6">
+          <h3>06</h3>
+          <p class="q-hint">被拒 · 价格太高</p>
+          <p class="q-stem">客户回复 <span class="en">Your price is too high.</span>，第一句怎么回？</p>
+          <button class="opt" type="button" data-correct="false">OK, we can give you 10% discount immediately.</button>
+          <button class="opt" type="button" data-correct="true">Thanks for being open about price. Could you share what it is being compared with?</button>
+          <button class="opt" type="button" data-correct="false">Our price is already the lowest. You get what you pay for.</button>
+          <button class="opt" type="button" data-correct="false">Then I am afraid we cannot cooperate.</button>
+          <p class="q-exp" hidden>不当场降价也不争辩。先问清<strong>比较基准</strong>：规格、数量还是条款不同，价格就没有可比性；然后再给不降价的选项。</p>
+        </div>
+        <div class="quiz-q" data-q="7">
+          <h3>07</h3>
+          <p class="q-hint">被拒 · 已有供应商</p>
+          <p class="q-stem">客户说 <span class="en">We already have a supplier.</span>，下面哪种回应最专业？</p>
+          <button class="opt" type="button" data-correct="false">Your supplier is probably not as good as us.</button>
+          <button class="opt" type="button" data-correct="true">I understand — a good supplier is hard to replace. Would two samples for your next comparison round be useful?</button>
+          <button class="opt" type="button" data-correct="false">OK, please think about us when you need something.</button>
+          <button class="opt" type="button" data-correct="false">We can beat their price by 20%!</button>
+          <p class="q-exp" hidden>把自己定位成<strong>第二供应商</strong>：认可对方现有关系，只请求一个低成本动作（寄样、比价）。贬低对方和纯降价都只会降低可信度。</p>
+        </div>
+        <div class="quiz-q" data-q="8">
+          <h3>08</h3>
+          <p class="q-hint">转介绍</p>
+          <p class="q-stem">首单到货后客户说 <span class="en">The samples look great.</span> 想请他转介绍，最合适的说法是？</p>
+          <button class="opt" type="button" data-correct="false">Can you introduce me to more customers?</button>
+          <button class="opt" type="button" data-correct="true">Do you know another retailer who is also reviewing 36W panels? I can draft a three-line note you could forward.</button>
+          <button class="opt" type="button" data-correct="false">Since you are happy, please recommend us to all your partners.</button>
+          <button class="opt" type="button" data-correct="false">If you are satisfied, please leave us a 5-star review.</button>
+          <p class="q-exp" hidden>转介绍要问<strong>具体的人或公司</strong>，并把对方的成本降到最低——你起草三行，他只需转发。泛泛的「多介绍几个客户」对方无法执行。</p>
+        </div>
+      </div>
+    </div>
+
+<div class="pager">
+  <a href="/outreach/checklist"><small>上一页</small><strong>← 10 项检查清单</strong></a>
+  <a class="next" href="/outreach/"><small>下一页</small><strong>← 主题首页 →</strong></a>
+</div>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="foot-brand">
+          <i class="mark" aria-hidden="true"></i>
+          <b>TRADE ENGLISH</b>
+        </div>
+        <p class="foot-desc">
+          外贸英语学习站。主题一《邮件英语》管写，主题二《展会与客户拜访》管面对面，主题三《电话与视频会议》管实时，主题四《客户开发与跟进》管陌生客户的第一封信与之后的每一次跟进：把客户画像、三行开发信、3/7/14/30 跟进、沉默唤醒、被拒留门与转介绍拆成能直接改的结构、模板和清单。
+        </p>
+        <p class="foot-note foot-note-tight">
+          视觉规范：power-knowledge.tech 站群通用 8 套主题，与主入口 / LLC 系列一致。
+        </p>
+        <a class="foot-back" href="https://power-knowledge.tech/">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5"></path>
+            <path d="M5 9.5V21h14V9.5"></path>
+          </svg>
+          返回站群入口
+        </a>
+      </div>
+      <div class="foot-col">
+        <h4>章节导航</h4>
+        <div class="foot-links">
+          <a href="/">首页</a>
+          <a href="/outreach/">客户开发与跟进</a>
+          <a href="/outreach/who">写给谁</a>
+          <a href="/outreach/first">第一封开发信</a>
+          <a href="/outreach/followup">跟进节奏</a>
+          <a href="/outreach/wake">沉默唤醒</a>
+          <a href="/outreach/keepdoor">被拒留门</a>
+          <a href="/outreach/repeat">转介绍与复购</a>
+          <a href="/outreach/templates">模板库</a>
+          <a href="/outreach/phrases">句式库</a>
+          <a href="/outreach/checklist">检查清单</a>
+          <a href="/outreach/quiz">自测</a>
+          <a href="/email/">邮件英语</a>
+          <a href="/calls/">电话会议</a>
+          <a href="/expo/">展会英语</a>
+          <a href="/glossary/">行业词汇</a>
+          <a href="/outreach/#faq">常见问题</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>资料口径</h4>
+        <p class="foot-note">
+          内容基础：商务邮件与口语参考《英文商务邮件必备表达》《商务英语口语王》《商务英语实战精选》《Talk English》；商务书面与礼节参考《Guide to Good Business Communications》。例句中的公司、人名、邮箱、价格与单号均为虚构，仅作写法演示。
+        </p>
+        <p class="foot-note">
+          合规提示：开发信须遵守收件人所在地的反垃圾邮件与数据保护规则（如美国 CAN-SPAM、欧盟 GDPR 与 ePrivacy）：只联系与业务相关的收件人、写明真实身份与退订方式、不使用来源不明的名单、不伪造回复链。站内内容为写作参考，不构成法律意见。
+        </p>
+        <h4 class="foot-h-gap">版权</h4>
+        <p class="foot-note">
+          站内例句、模板与讲解文字为作者整理撰写；提及的商标、标准与产品名称归各自权利人所有，仅作说明用途。
+        </p>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <div>
+        <p class="foot-copy">© 2026 外贸英语学习站 · 内容仅供学习与写作参考</p>
+        <div class="foot-beian">
+          <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">苏ICP备2026073104号-1</a>
+          <a href="https://beian.mps.gov.cn/#/query/webSearch?code=32021402005238"
+             target="_blank" rel="noreferrer">
+            <img src="/beian.png" alt="" />苏公网安备32021402005238号
+          </a>
+        </div>
+      </div>
+      <div class="foot-legal-right"><span class="app-version">v1.4.0</span></div>
+    </div>
+    <div class="foot-disclaimer">
+      <p>
+        <b>免责声明：</b>本站为个人非商业性语言学习分享，与任何企业、机构或客户无隶属关系，不代表雇主或第三方立场。
+      </p>
+      <p>
+        站内句式、模板与讲解基于公开资料与个人实务整理，仅供学习与写作参考，不构成商业、法律或合规承诺；
+        因直接套用站内表述导致的商务损失或纠纷，作者不承担责任。
+      </p>
+      <p>
+        站内文字与整理成果著作权归作者所有，转载请注明出处且不得用于商业用途；
+        文中提及的公司名、产品名、标准与商标归各自权利人，仅作技术说明，不代表隶属或背书。如涉第三方权利，请联系删除。
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

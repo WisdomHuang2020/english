@@ -1,0 +1,10 @@
+{
+  "name": "outreach",
+  "pages": ["index", "who", "first", "followup", "wake", "keepdoor", "repeat", "templates", "phrases", "checklist", "quiz"],
+  "phrases": 70,
+  "tpl": 12,
+  "vars": 14,
+  "ck": 10,
+  "quiz": 8,
+  "errors": 12
+}

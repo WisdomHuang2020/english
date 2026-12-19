@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>开发跟进检查清单 · 外贸英语学习站</title>
+<meta name="description" content="客户开发与跟进 10 项检查清单：开发前 3 项、发出时 4 项、有回复或被拒 3 项；勾选状态独立记在本机浏览器，不与邮件、展会、电话会议清单串值。" />
+<link rel="canonical" href="https://www.english.power-knowledge.tech/outreach/checklist" />
+<meta name="theme-color" content="#0a0a0a" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f766e'/><path d='M9 13v10M23 13v10M9 18h14' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/></svg>" />
+<script>
+  (function () {
+    var IDS = ['dark-teal', 'blue', 'navy-tech', 'graphite', 'warm-paper', 'forest', 'indigo', 'sea-salt'];
+    var BG = { 'dark-teal': '#0a0a0a', blue: '#f6f7f9', 'navy-tech': '#0b1a2b', graphite: '#f2f3f5', 'warm-paper': '#faf6ed', forest: '#0c1712', indigo: '#f6f5fc', 'sea-salt': '#eef7f7' };
+    try {
+      var q = new URLSearchParams(location.search).get('theme');
+      var v = IDS.indexOf(q) >= 0 ? q : localStorage.getItem('pk-theme');
+      if (IDS.indexOf(v) >= 0) {
+        document.documentElement.dataset.theme = v;
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m && BG[v]) m.setAttribute('content', BG[v]);
+      }
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="/assets/css/theme-vars.css" />
+<link rel="stylesheet" href="/assets/css/theme-switcher.css" />
+<link rel="stylesheet" href="/assets/css/header.css" />
+<link rel="stylesheet" href="/assets/css/footer.css" />
+<link rel="stylesheet" href="/assets/css/site.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="外贸英语学习站首页">
+      <i class="mark" aria-hidden="true"></i>
+      <span class="brand-text">
+        <span class="brand-en">TRADE ENGLISH</span>
+        <span class="brand-sub">外贸英语 · 客户开发</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navlinks">目录 ▾</button>
+    <nav class="navlinks" id="navlinks" aria-label="主导航">
+      <a href="/">首页</a>
+      <a href="/outreach/" data-topic="outreach">开发跟进</a>
+      <a href="/outreach/templates">模板库</a>
+      <a href="/outreach/phrases">句式库</a>
+      <a href="/email/">邮件英语</a>
+      <a href="/calls/">电话会议</a>
+      <a href="/expo/">展会英语</a>
+      <a href="/outreach/checklist">检查清单</a>
+      <a href="/outreach/quiz">自测</a>
+    </nav>
+    <a class="group-entry" href="https://power-knowledge.tech/">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path>
+        <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+      </svg>
+      站群入口
+    </a>
+    <div id="pk-theme-switcher"></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="shell">
+    <div class="content-grid">
+      <aside class="toc" aria-label="本页目录">
+        <h4>本页目录</h4>
+        <a href="#check">10 项清单</a>
+        <a href="#rhythm">跟进节奏速查</a>
+        <a href="#lost">五个丢单瞬间</a>
+        <a class="toc-back" href="/outreach/">← 主题首页</a>
+      </aside>
+
+      <article class="prose">
+        <p class="eyebrow">开发前 · 发出时 · 被拒后</p>
+        <h1 style="font-size:clamp(26px,3.2vw,34px);margin-bottom:12px">开发跟进检查清单</h1>
+        <p style="font-size:16.5px">
+          开发信丢单，多半不是英文错，而是<strong>少做了一个动作</strong>：没看过对方网站就发、一封问三个问题、跟进只写「just following up」、被拒当场降价。<br />这张清单分开发前、发出时、有回复 / 被拒三段共 10 项，勾选状态只存在本机浏览器，与邮件、展会、电话会议三份清单分开记。
+        </p>
+
+<h2 id="check"><span class="num">01</span>开发前 / 发出时 / 被拒后 10 项</h2>
+        <div class="progress-line"><i id="check-bar"></i></div>
+        <p class="progress-text" id="check-text">0 / 10 项已确认</p>
+
+        <ul class="checklist" id="checklist" data-key="outreach-check" data-done="可以发第一封了">
+          <li style="list-style:none;counter-increment:none;margin-top:4px;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--color-text-muted)">开发前 · 3 项</li>          <li>
+            <label class="check-item">
+              <input type="checkbox" data-id="o1" />
+              <span class="box" aria-hidden="true"></span>
+              <span class="ck-text">看过对方官网 / 社媒 / 展会名录，能说出一句只对他成立的观察<small>不是「我是做 LED 的」，而是「你们新上的户外系列里没有 36W 面板」</small></span>
+            </label>
+          </li>          <li>
+            <label class="check-item">
+              <input type="checkbox" data-id="o2" />
+              <span class="box" aria-hidden="true"></span>
+              <span class="ck-text">写对了人：有真名和职位；只有 info@ 时已写好「请转交」<small>同一公司一轮只发一个人，不抄送第二位采购</small></span>
+            </label>
+          </li>          <li>
+            <label class="check-item">
+              <input type="checkbox" data-id="o3" />
+              <span class="box" aria-hidden="true"></span>
+              <span class="ck-text">主题行含产品 + 对方公司，少于 60 字符，没有感叹号<small>36W panel for Weber Retail's outdoor range</small></span>
+            </label>
+          </li>
+          <li style="list-style:none;counter-increment:none;margin-top:10px;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--color-text-muted)">发出时 · 4 项</li>          <li>
+            <label class="check-item">
+              <input type="checkbox" data-id="o4" />
+              <span class="box" aria-hidden="true"></span>
+              <span class="ck-text">正文 90–130 词，三行法则齐全：为什么是你 / 能解决什么 / 低门槛请求<small>只问一个小问题，不要求对方做决定</small></span>
+            </label>
+          </li>          <li>
+            <label class="check-item">
+              <input type="checkbox" data-id="o5" />
+              <span class="box" aria-hidden="true"></span>
+              <span class="ck-text">首封不带大附件；退订句、真实签名、公司地址都在<small>回复即发资料；Not the right contact? Reply "remove".</small></span>
+            </label>
+          </li>          <li>
+            <label class="check-item">
+              <input type="checkbox" data-id="o6" />
+              <span class="box" aria-hidden="true"></span>
+              <span class="ck-text">已记进追踪表：公司 / 联系人 / D0 日期 / 下一步日期<small>同一联系人一轮最多四封：D3 / D7 / D14 / D30</small></span>
+            </label>
+          </li>          <li>
+            <label class="check-item">
+              <input type="checkbox" data-id="o7" />
+              <span class="box" aria-hidden="true"></span>
+              <span class="ck-text">没有「just following up」「sorry to bother you」这类句子<small>每封带一个新信息：案例 / 样品 / 价格有效期 / 认证 / 行业消息</small></span>
+            </label>
+          </li>
+          <li style="list-style:none;counter-increment:none;margin-top:10px;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--color-text-muted)">有回复 / 被拒 · 3 项</li>          <li>
+            <label class="check-item">
+              <input type="checkbox" data-id="o8" />
+              <span class="box" aria-hidden="true"></span>
+              <span class="ck-text">对方拒绝时，先承认，再问清，最后留门，不当场降价<small>Not now → 问月份；Too expensive → 问比较基准；Have a supplier → 做第二供应商</small></span>
+            </label>
+          </li>          <li>
+            <label class="check-item">
+              <input type="checkbox" data-id="o9" />
+              <span class="box" aria-hidden="true"></span>
+              <span class="ck-text">对方给了时间就记进留门日历，到点带着新信息出现<small>九月说的，九月发；不提前，不遗忘</small></span>
+            </label>
+          </li>          <li>
+            <label class="check-item">
+              <input type="checkbox" data-id="o10" />
+              <span class="box" aria-hidden="true"></span>
+              <span class="ck-text">首单交付顺利后一周内，开口要一次具体转介绍<small>问一个人或一类公司，并主动起草三行供转发</small></span>
+            </label>
+          </li>
+        </ul>
+        <button class="btn btn--ghost btn--sm" type="button" id="check-reset">重置勾选</button>
+
+<h2 id="rhythm"><span class="num">02</span>跟进节奏速查：D0 → D30</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>时间</th><th>这一封只做什么</th><th>示例开头</th></tr></thead>
+    <tbody>
+      <tr><td><b>D0</b></td><td>换一次回复（三行法则）</td><td><span class="en">I noticed your outdoor range has no 36W panel yet.</span></td></tr>
+      <tr><td><b>D3</b></td><td>补一条新信息</td><td><span class="en">One quick update, with something useful.</span></td></tr>
+      <tr><td><b>D7</b></td><td>换角度（样品 / 交期 / 认证）</td><td><span class="en">Should I arrange a sample, or send it to someone else?</span></td></tr>
+      <tr><td><b>D14</b></td><td>二选一，只要一个字</td><td><span class="en">Should I keep the price open, or hold off?</span></td></tr>
+      <tr><td><b>D30</b></td><td>告别信，真的停下来</td><td><span class="en">I will stop following up — I will check in once in September.</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="lost"><span class="num">03</span>五个最容易丢单的瞬间</h2>
+<div class="steps">
+  <div class="step">
+    <div>
+      <h3>第一句讲自己</h3>
+      <p>「我们是 20 年经验的 LED 工厂」——对方还没找到读下去的理由。第一句必须是关于他的。</p>
+    </div>
+  </div>
+  <div class="step">
+    <div>
+      <h3>一封问了三个问题</h3>
+      <p>「价格？交期？样品？」对方只回最后一个，或者一个都不回。一封一个问题。</p>
+    </div>
+  </div>
+  <div class="step">
+    <div>
+      <h3>跟进只写「just following up」</h3>
+      <p>没有新信息 = 催。连着两封，对方就把你标记成垃圾邮件。</p>
+    </div>
+  </div>
+  <div class="step">
+    <div>
+      <h3>被拒时当场降价</h3>
+      <p>「太贵了」你说「那我降 10%」——对方只学到了一件事：还能再压。</p>
+    </div>
+  </div>
+  <div class="step">
+    <div>
+      <h3>说九月再联系，结果十月、十一月都没出现</h3>
+      <p>留门日历不落地，等于自己把门关上。到点就出现，每条只带一条有用的信息。</p>
+    </div>
+  </div>
+</div>
+
+<div class="pager">
+  <a href="/outreach/phrases"><small>上一页</small><strong>← 70 条句式库</strong></a>
+  <a class="next" href="/outreach/quiz"><small>下一页</small><strong>8 题自测 →</strong></a>
+</div>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="foot-brand">
+          <i class="mark" aria-hidden="true"></i>
+          <b>TRADE ENGLISH</b>
+        </div>
+        <p class="foot-desc">
+          外贸英语学习站。主题一《邮件英语》管写，主题二《展会与客户拜访》管面对面，主题三《电话与视频会议》管实时，主题四《客户开发与跟进》管陌生客户的第一封信与之后的每一次跟进：把客户画像、三行开发信、3/7/14/30 跟进、沉默唤醒、被拒留门与转介绍拆成能直接改的结构、模板和清单。
+        </p>
+        <p class="foot-note foot-note-tight">
+          视觉规范：power-knowledge.tech 站群通用 8 套主题，与主入口 / LLC 系列一致。
+        </p>
+        <a class="foot-back" href="https://power-knowledge.tech/">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5"></path>
+            <path d="M5 9.5V21h14V9.5"></path>
+          </svg>
+          返回站群入口
+        </a>
+      </div>
+      <div class="foot-col">
+        <h4>章节导航</h4>
+        <div class="foot-links">
+          <a href="/">首页</a>
+          <a href="/outreach/">客户开发与跟进</a>
+          <a href="/outreach/who">写给谁</a>
+          <a href="/outreach/first">第一封开发信</a>
+          <a href="/outreach/followup">跟进节奏</a>
+          <a href="/outreach/wake">沉默唤醒</a>
+          <a href="/outreach/keepdoor">被拒留门</a>
+          <a href="/outreach/repeat">转介绍与复购</a>
+          <a href="/outreach/templates">模板库</a>
+          <a href="/outreach/phrases">句式库</a>
+          <a href="/outreach/checklist">检查清单</a>
+          <a href="/outreach/quiz">自测</a>
+          <a href="/email/">邮件英语</a>
+          <a href="/calls/">电话会议</a>
+          <a href="/expo/">展会英语</a>
+          <a href="/glossary/">行业词汇</a>
+          <a href="/outreach/#faq">常见问题</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>资料口径</h4>
+        <p class="foot-note">
+          内容基础：商务邮件与口语参考《英文商务邮件必备表达》《商务英语口语王》《商务英语实战精选》《Talk English》；商务书面与礼节参考《Guide to Good Business Communications》。例句中的公司、人名、邮箱、价格与单号均为虚构，仅作写法演示。
+        </p>
+        <p class="foot-note">
+          合规提示：开发信须遵守收件人所在地的反垃圾邮件与数据保护规则（如美国 CAN-SPAM、欧盟 GDPR 与 ePrivacy）：只联系与业务相关的收件人、写明真实身份与退订方式、不使用来源不明的名单、不伪造回复链。站内内容为写作参考，不构成法律意见。
+        </p>
+        <h4 class="foot-h-gap">版权</h4>
+        <p class="foot-note">
+          站内例句、模板与讲解文字为作者整理撰写；提及的商标、标准与产品名称归各自权利人所有，仅作说明用途。
+        </p>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <div>
+        <p class="foot-copy">© 2026 外贸英语学习站 · 内容仅供学习与写作参考</p>
+        <div class="foot-beian">
+          <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">苏ICP备2026073104号-1</a>
+          <a href="https://beian.mps.gov.cn/#/query/webSearch?code=32021402005238"
+             target="_blank" rel="noreferrer">
+            <img src="/beian.png" alt="" />苏公网安备32021402005238号
+          </a>
+        </div>
+      </div>
+      <div class="foot-legal-right"><span class="app-version">v1.4.0</span></div>
+    </div>
+    <div class="foot-disclaimer">
+      <p>
+        <b>免责声明：</b>本站为个人非商业性语言学习分享，与任何企业、机构或客户无隶属关系，不代表雇主或第三方立场。
+      </p>
+      <p>
+        站内句式、模板与讲解基于公开资料与个人实务整理，仅供学习与写作参考，不构成商业、法律或合规承诺；
+        因直接套用站内表述导致的商务损失或纠纷，作者不承担责任。
+      </p>
+      <p>
+        站内文字与整理成果著作权归作者所有，转载请注明出处且不得用于商业用途；
+        文中提及的公司名、产品名、标准与商标归各自权利人，仅作技术说明，不代表隶属或背书。如涉第三方权利，请联系删除。
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

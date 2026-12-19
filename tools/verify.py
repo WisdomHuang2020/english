@@ -1,0 +1,245 @@
+# -*- coding: utf-8 -*-
+"""全站静态验收（v1.13+ 起统一入口）：结构、链接、版本、主题资产计数。
+运行：python tools/verify.py
+"""
+import io
+import os
+import re
+import sys
+from html.parser import HTMLParser
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+VERSION = io.open(os.path.join(ROOT, 'tools', 'version.txt'), encoding='utf-8').read().strip()
+VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
+
+PROBLEMS = []
+
+
+def bad(msg):
+    PROBLEMS.append(msg)
+
+
+class P(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack = []
+        self.ids = []
+        self.hrefs = []
+        self.scripts = 0
+
+    def handle_starttag(self, tag, attrs):
+        d = dict(attrs)
+        if 'id' in d:
+            self.ids.append(d['id'])
+        if tag in ('a', 'link') and d.get('href'):
+            self.hrefs.append(d['href'])
+        if tag in ('script', 'style'):
+            self.scripts += 1
+        if tag not in VOID:
+            self.stack.append(tag)
+
+    def handle_startendtag(self, tag, attrs):
+        d = dict(attrs)
+        if 'id' in d:
+            self.ids.append(d['id'])
+
+    def handle_endtag(self, tag):
+        if tag in VOID:
+            return
+        if not self.stack:
+            return
+        # 弹出到匹配位置
+        if tag in self.stack:
+            while self.stack:
+                t = self.stack.pop()
+                if t == tag:
+                    break
+
+
+def read(rel):
+    return io.open(os.path.join(ROOT, rel), encoding='utf-8').read()
+
+
+def all_html():
+    out = []
+    for dp, dn, fn in os.walk(ROOT):
+        if any(x in dp for x in ('.git', 'node_modules', '.verify', '.workbuddy')):
+            continue
+        for f in fn:
+            if f.endswith('.html'):
+                out.append(os.path.relpath(os.path.join(dp, f), ROOT).replace('\\', '/'))
+    return sorted(out)
+
+
+def path_of(rel):
+    """outreach/who.html -> /outreach/who ; index.html -> / ; outreach/index.html -> /outreach/"""
+    p = '/' + rel[:-5]
+    if p == '/index':
+        return '/'
+    if p.endswith('/index'):
+        return p[:-5] + '/'
+    return p
+
+
+def main():
+    files = all_html()
+    parsed = {}
+    for rel in files:
+        s = read(rel)
+        pr = P()
+        pr.feed(s)
+        parsed[rel] = (s, pr)
+        if pr.stack:
+            bad('%s: 未闭合标签 %s' % (rel, pr.stack[-5:]))
+        if VERSION not in s:
+            bad('%s: 版本号不是 %s' % (rel, VERSION))
+        if '<title>' not in s:
+            bad('%s: 缺 title' % rel)
+
+    # 合法路径集合：页面路径 + 页面小节（path + '/' + id）
+    valid = set()
+    for rel, (s, pr) in parsed.items():
+        pp = path_of(rel)
+        valid.add(pp)
+        if pp != '/':
+            for i in pr.ids:
+                valid.add(pp.rstrip('/') + '/' + i)
+    valid.discard('/index.html')
+    # 全站路径可带可不带尾斜杠（以 nginx 为准），统一判断
+    canon = set(valid)
+
+    for rel, (s, pr) in parsed.items():
+        for h in pr.hrefs:
+            if h.startswith('http') or h.startswith('mailto:') or h.startswith('data:') or h.startswith('javascript:'):
+                continue
+            if h.startswith('#'):
+                if len(h) > 1 and h[1:] not in pr.ids:
+                    bad('%s: 页内锚点 #%s 不存在' % (rel, h[1:]))
+                continue
+            base = h.split('#')[0].split('?')[0]
+            if not base.startswith('/'):
+                bad('%s: 相对链接 %s' % (rel, h))
+                continue
+            if base == '/':
+                continue
+            if base in canon:
+                continue
+            if base + '/' in canon or base.rstrip('/') in canon:
+                continue
+            if base + '.html' in canon:
+                continue
+            if base.startswith('/assets/') or base in ('/beian.png', '/robots.txt', '/sitemap.xml'):
+                if base in ('/robots.txt', '/sitemap.xml'):
+                    continue  # 待补
+                if os.path.isfile(os.path.join(ROOT, base[1:])):
+                    continue
+                bad('%s: 静态文件不存在 %s' % (rel, h))
+                continue
+            if base in ('/glossary/abbr', '/glossary/words', '/glossary/sentences', '/glossary/abbr/', '/glossary/words/', '/glossary/sentences/'):
+                continue  # 词汇库页签由站内脚本切换
+            bad('%s: 断链 %s' % (rel, h))
+
+    # 主题资产
+    SPECS = {}
+    for name, fn in (('outreach', 'outreach'), ('contracts', 'contracts'), ('culture', 'culture'), ('docs', 'docs')):
+        if os.path.isdir(os.path.join(ROOT, name)):
+            import json
+            spec_fp = os.path.join(ROOT, 'tools', 'spec_%s.json' % name)
+            if os.path.isfile(spec_fp):
+                SPECS[name] = json.load(io.open(spec_fp, encoding='utf-8'))
+
+    for name, sp in SPECS.items():
+        # 句式
+        rel = name + '/phrases.html'
+        if rel not in parsed:
+            bad('缺 %s' % rel)
+        else:
+            s, pr = parsed[rel]
+            ids = re.findall(r'data-id="([^"]+)"', s)
+            if len(ids) != sp['phrases']:
+                bad('%s: 句式 %d != %d' % (rel, len(ids), sp['phrases']))
+            if len(set(ids)) != len(ids):
+                bad('%s: 句式 data-id 重复' % rel)
+            if 'id="phrase-list"' not in s or 'id="phrase-search"' not in s or 'id="only-fav"' not in s:
+                bad('%s: 句式交互节点缺失' % rel)
+        # 模板
+        rel = name + '/templates.html'
+        if rel not in parsed:
+            bad('缺 %s' % rel)
+        else:
+            s, pr = parsed[rel]
+            n = s.count('data-template')
+            if n != sp['tpl']:
+                bad('%s: 模板 %d != %d' % (rel, n, sp['tpl']))
+            vars_ = re.findall(r'data-var="([^"]+)"', s)
+            if len(vars_) != sp['vars']:
+                bad('%s: 工具栏变量 %d != %d' % (rel, len(vars_), sp['vars']))
+            if 'data-vars-key="%s-tpl-vars"' % name not in s:
+                bad('%s: data-vars-key 不是 %s-tpl-vars' % (rel, name))
+            pres = re.findall(r'<pre>(.*?)</pre>', s, re.S)
+            used = set()
+            for pre in pres:
+                used.update(re.findall(r'\{\{([A-Za-z0-9_]+)\}\}', pre))
+            unused = set(vars_) - used
+            unknown = used - set(vars_)
+            if unused:
+                bad('%s: 变量未被任何模板使用 %s' % (rel, sorted(unused)))
+            if unknown:
+                bad('%s: 模板里出现未定义变量 %s' % (rel, sorted(unknown)))
+        # 清单
+        rel = name + '/checklist.html'
+        if rel not in parsed:
+            bad('缺 %s' % rel)
+        else:
+            s, pr = parsed[rel]
+            n = len(re.findall(r'<input type="checkbox" data-id="', s))
+            if n != sp['ck']:
+                bad('%s: 清单项 %d != %d' % (rel, n, sp['ck']))
+            if 'data-key="%s-check"' % name not in s:
+                bad('%s: data-key 不是 %s-check' % (rel, name))
+        # 自测
+        rel = name + '/quiz.html'
+        if rel not in parsed:
+            bad('缺 %s' % rel)
+        else:
+            s, pr = parsed[rel]
+            n = s.count('class="quiz-q"')
+            if n != sp['quiz']:
+                bad('%s: 自测题 %d != %d' % (rel, n, sp['quiz']))
+            qs = re.findall(r'<div class="quiz-q".*?</div>', s, re.S)
+            for i, q in enumerate(qs, 1):
+                if q.count('data-correct="true"') != 1:
+                    bad('%s: 第 %d 题正确项不唯一' % (rel, i))
+                if 'class="q-exp"' not in q:
+                    bad('%s: 第 %d 题缺解析' % (rel, i))
+        # 纠错（只数 h2 id="errors" 后面那张表）
+        erows = 0
+        for rel2, (s2, pr2) in parsed.items():
+            if not rel2.startswith(name + '/'):
+                continue
+            m = re.search(r'<h2 id="errors">.*?</table>', s2, re.S)
+            if m:
+                tb = re.search(r'<tbody>(.*?)</tbody>', m.group(0), re.S)
+                if tb:
+                    erows += tb.group(1).count('<tr>')
+        if erows < sp.get('errors', 0):
+            bad('%s: 纠错行 %d 期望>=%d' % (name, erows, sp.get('errors', 0)))
+        else:
+            print('%s: 纠错 %d 行' % (name, erows))
+        # 首页入口 & 页面齐全
+        for pg in sp['pages']:
+            if not os.path.isfile(os.path.join(ROOT, name, pg + '.html')):
+                bad('%s: 缺页面 %s.html' % (name, pg))
+        idx = read('index.html')
+        if 'href="/%s/"' % name not in idx:
+            bad('index.html: 首页缺 /%s/ 入口' % name)
+
+    print('files=%d version=%s' % (len(files), VERSION))
+    for p in PROBLEMS:
+        print('PROBLEM', p)
+    print('PROBLEMS =', len(PROBLEMS))
+    return 1 if PROBLEMS else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
