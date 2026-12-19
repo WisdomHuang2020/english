@@ -1,0 +1,23 @@
+{
+  "name": "contracts",
+  "pages": [
+    "index",
+    "quote",
+    "incoterms",
+    "payment",
+    "inspection",
+    "delivery",
+    "wording",
+    "terms",
+    "templates",
+    "phrases",
+    "checklist",
+    "quiz"
+  ],
+  "phrases": 60,
+  "tpl": 8,
+  "vars": 14,
+  "ck": 12,
+  "quiz": 10,
+  "errors": 8
+}

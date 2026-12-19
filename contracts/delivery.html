@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>交期、违约与不可抗力：条款怎么写 · 外贸英语学习站</title>
+<meta name="description" content="外贸合同交期与违约条款：交期起算点与节假日、迟延通知义务、违约金计算与上限、不可抗力条款范文（通知/证明/后果）、适用法与仲裁条款。" />
+<link rel="canonical" href="https://www.english.power-knowledge.tech/contracts/delivery" />
+<meta name="theme-color" content="#0a0a0a" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f766e'/><path d='M9 13v10M23 13v10M9 18h14' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/></svg>" />
+<script>
+  (function () {
+    var IDS = ['dark-teal', 'blue', 'navy-tech', 'graphite', 'warm-paper', 'forest', 'indigo', 'sea-salt'];
+    var BG = { 'dark-teal': '#0a0a0a', blue: '#f6f7f9', 'navy-tech': '#0b1a2b', graphite: '#f2f3f5', 'warm-paper': '#faf6ed', forest: '#0c1712', indigo: '#f6f5fc', 'sea-salt': '#eef7f7' };
+    try {
+      var q = new URLSearchParams(location.search).get('theme');
+      var v = IDS.indexOf(q) >= 0 ? q : localStorage.getItem('pk-theme');
+      if (IDS.indexOf(v) >= 0) {
+        document.documentElement.dataset.theme = v;
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m && BG[v]) m.setAttribute('content', BG[v]);
+      }
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="/assets/css/theme-vars.css" />
+<link rel="stylesheet" href="/assets/css/theme-switcher.css" />
+<link rel="stylesheet" href="/assets/css/header.css" />
+<link rel="stylesheet" href="/assets/css/footer.css" />
+<link rel="stylesheet" href="/assets/css/site.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="外贸英语学习站首页">
+      <i class="mark" aria-hidden="true"></i>
+      <span class="brand-text">
+        <span class="brand-en">TRADE ENGLISH</span>
+        <span class="brand-sub">外贸英语 · 合同条款</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navlinks">目录 ▾</button>
+    <nav class="navlinks" id="navlinks" aria-label="主导航">
+      <a href="/">首页</a>
+      <a href="/contracts/" data-topic="contracts">合同条款</a>
+      <a href="/contracts/templates">模板库</a>
+      <a href="/contracts/phrases">句式库</a>
+      <a href="/contracts/terms">术语速查</a>
+      <a href="/email/">邮件英语</a>
+      <a href="/outreach/">开发跟进</a>
+      <a href="/contracts/checklist">检查清单</a>
+      <a href="/contracts/quiz">自测</a>
+    </nav>
+    <a class="group-entry" href="https://power-knowledge.tech/">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path>
+        <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+      </svg>
+      站群入口
+    </a>
+    <div id="pk-theme-switcher"></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="shell">
+    <div class="content-grid">
+      <aside class="toc" aria-label="本页目录">
+        <h4>本页目录</h4>
+        <a href="#start">交期起算点</a>
+        <a href="#delay">迟延通知与违约金</a>
+        <a href="#fm">不可抗力</a>
+        <a href="#dispute">适用法与争议解决</a>
+        <a href="#errors">中式纠错</a>
+        <a href="#dates">卖方要守的 3 个时间点</a>
+        <a class="toc-back" href="/contracts/">← 主题首页</a>
+      </aside>
+
+      <article class="prose">
+        <p class="eyebrow">模块 05 · 合同与条款</p>
+        <h1 style="font-size:clamp(26px,3.2vw,34px);margin-bottom:12px">交期、违约与不可抗力</h1>
+        <p style="font-size:16.5px">
+          交期条款写不好，主要因为两件事：<strong>起算点没写、后果没上限</strong>。起算点写「收到定金且确认 PI 后」，违约写「按周计、设上限、超期可解除」，不可抗力写「通知 + 证明 + 持续多久怎么办」。
+        </p>
+
+<h2 id="start"><span class="num">01</span>交期起算点：从哪一天开始算</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>写法</th><th>是否推荐</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td><span class="good">within 35 days after receipt of the 30% deposit and our receipt of the signed PI, whichever is later</span></td><td>推荐</td><td>两个前提都满足才开始算</td></tr>
+      <tr><td><span class="good">within 35 days after your confirmation of the artwork/sample</span></td><td>推荐</td><td>有样品/确认稿的订单</td></tr>
+      <tr><td><span class="bad">delivery in 35 days / ASAP</span></td><td>不写</td><td>起算点缺失，客户从下单日算，你从收款日算</td></tr>
+      <tr><td><span class="bad">35 working days</span>（未写谁的日历）</td><td>慎用</td><td>双方节假日不同；写清「seller's working days」或改用日历天</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="callout callout--tip">
+  <span class="co-title">把节假日写进去</span>
+  春节、长假前交货：<span class="en">Lead time is calculated in calendar days, excluding the Chinese New Year holiday (8–20 February 2026), during which the factory is closed.</span>
+</div>
+
+<h2 id="delay"><span class="num">02</span>迟延通知与违约金：写上限，不写天价</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>条款</th><th>示例措辞</th><th>要点</th></tr></thead>
+    <tbody>
+      <tr><td><b>通知义务</b></td><td><span class="en">If we foresee a delay, we will notify you in writing within 48 hours of becoming aware, with the reason and a revised delivery date.</span></td><td>先通知、后解释；越早越能一起改计划</td></tr>
+      <tr><td><b>违约金（LD）</b></td><td><span class="en">If delivery is delayed for reasons not attributable to the buyer, we pay liquidated damages of 0.3% of the value of the delayed goods per week, up to a maximum of 5% of the contract value.</span></td><td>按周计、设上限（常见 3%–10%），写清计算基数</td></tr>
+      <tr><td><b>上限后的救济</b></td><td><span class="en">If the delay exceeds 6 weeks, the buyer may cancel the delayed portion and receive a refund for goods not delivered.</span></td><td>解除不是自动的，写清触发条件</td></tr>
+      <tr><td><b>合理免责情形</b></td><td><span class="en">Delays caused by the buyer's late confirmation, late payment or changed specifications will extend the lead time accordingly.</span></td><td>买方的配合义务也要写</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="fm"><span class="num">03</span>不可抗力：通知、证明、后果三件套</h2>
+<div class="mail">
+  <dl class="mail-head">
+      <dt>Clause</dt><dd>Force Majeure</dd>
+      <dt>Where</dt><dd>合同第 X 条或主合同附件</dd>
+  </dl>
+  <div class="mail-body">
+      <p>A party affected by an event of force majeure (including but not limited to natural disasters, epidemics, war, civil unrest, government actions, or major power or transport disruption) shall notify the other party in writing within 15 days of the event, providing reasonable evidence issued by a competent authority or chamber of commerce.</p>
+      <p>The affected party's obligations shall be suspended for the duration of the event. If the event continues for more than 60 days, either party may terminate the affected order and the buyer shall pay for the goods already delivered.</p>
+      <p>Force majeure does not include ordinary market price fluctuation, the seller's own supplier or subcontractor default, or late payment.</p>
+  </div>
+  <p class="mail-note">
+    不可抗力不是「我不想交货」的挡箭牌：<strong>通知 + 证明 + 持续多久怎么办</strong>三件套齐了，法院/仲裁才认。
+  </p>
+</div>
+
+<h2 id="dispute"><span class="num">04</span>适用法与争议解决：三选一，写清楚</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>条款</th><th>可写什么</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td><b>适用法</b></td><td><span class="en">This contract is governed by the laws of the People's Republic of China.</span></td><td>写一个国家/地区的法律；不写「international law」</td></tr>
+      <tr><td><b>仲裁</b></td><td><span class="en">Any dispute shall be submitted to CIETAC (or SIAC / HKIAC) for arbitration, in accordance with its rules then in force.</span></td><td>写机构、规则、地点、语言；仲裁一裁终局</td></tr>
+      <tr><td><b>诉讼</b></td><td><span class="en">The courts at the defendant's domicile shall have jurisdiction.</span></td><td>写管辖法院；跨国判决执行较难</td></tr>
+      <tr><td><b>语言</b></td><td><span class="en">The working language of the arbitration shall be English.</span></td><td>中英文本不一致时写明以哪种为准</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="errors"><span class="num">05</span>中式纠错：交期与违约</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>别写 / 别说</th><th>改成</th><th>为什么</th></tr></thead>
+    <tbody>
+      <tr><td><span class="bad">Delivery: ASAP after payment.</span></td><td><span class="good">Lead time: 35 calendar days after receipt of the 30% deposit and signed PI, excluding the Chinese New Year holiday.</span></td><td>「ASAP」不是期限；起算点与节假日都写上</td></tr>
+      <tr><td><span class="bad">If you delay, we will cancel the order and ask for full compensation.</span></td><td><span class="good">Liquidated damages: 0.3% of the value of the delayed goods per week, capped at 5% of the order value. If delay exceeds 6 weeks, the buyer may cancel the delayed portion.</span></td><td>违约条款要有计算基数、比例、上限与触发条件</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="dates"><span class="num">06</span>卖方要守的 3 个时间点</h2>
+<div class="steps">
+  <div class="step">
+    <div>
+      <h3>T-7 天 · 内部预警</h3>
+      <p>生产或订舱环节有变数，48 小时内书面告知客户，附新日期与原因，不等客户来问。</p>
+    </div>
+  </div>
+  <div class="step">
+    <div>
+      <h3>T 日 · 交接船/交运</h3>
+      <p>提供提单 / 运单号、装箱单、发票；当天发 shipment notice 给客户。</p>
+    </div>
+  </div>
+  <div class="step">
+    <div>
+      <h3>T+ 延迟通知</h3>
+      <p>一旦确认要迟延，先通知再谈责任；主动给「补救 + 违约金按约」的方案，比拖到客户发律师函便宜。</p>
+    </div>
+  </div>
+</div>
+
+<div class="pager">
+  <a href="/contracts/inspection"><small>上一页</small><strong>← 检验与索赔</strong></a>
+  <a class="next" href="/contracts/wording"><small>下一页</small><strong>合同措辞 →</strong></a>
+</div>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="foot-brand">
+          <i class="mark" aria-hidden="true"></i>
+          <b>TRADE ENGLISH</b>
+        </div>
+        <p class="foot-desc">
+          外贸英语学习站。主题一《邮件英语》管写，主题二《展会与客户拜访》管面对面，主题三《电话与视频会议》管实时，主题四《客户开发与跟进》管第一封信，主题五《合同与条款》管成交后的白纸黑字：把报价到 PI、Incoterms 2020、付款方式、检验与索赔、交期违约与合同措辞拆成能直接对照的句型和条款写法。
+        </p>
+        <p class="foot-note foot-note-tight">
+          视觉规范：power-knowledge.tech 站群通用 8 套主题，与主入口 / LLC 系列一致。
+        </p>
+        <a class="foot-back" href="https://power-knowledge.tech/">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5"></path>
+            <path d="M5 9.5V21h14V9.5"></path>
+          </svg>
+          返回站群入口
+        </a>
+      </div>
+      <div class="foot-col">
+        <h4>章节导航</h4>
+        <div class="foot-links">
+          <a href="/">首页</a>
+          <a href="/contracts/">合同与条款</a>
+          <a href="/contracts/quote">从报价到 PI</a>
+          <a href="/contracts/incoterms">Incoterms 2020</a>
+          <a href="/contracts/payment">付款条款</a>
+          <a href="/contracts/inspection">检验与索赔</a>
+          <a href="/contracts/delivery">交期与违约</a>
+          <a href="/contracts/wording">合同措辞</a>
+          <a href="/contracts/terms">30 条术语</a>
+          <a href="/contracts/templates">模板库</a>
+          <a href="/contracts/phrases">句式库</a>
+          <a href="/contracts/checklist">检查清单</a>
+          <a href="/contracts/quiz">自测</a>
+          <a href="/email/">邮件英语</a>
+          <a href="/outreach/">开发跟进</a>
+          <a href="/calls/">电话会议</a>
+          <a href="/glossary/">行业词汇</a>
+          <a href="/contracts/#faq">常见问题</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>资料口径</h4>
+        <p class="foot-note">
+          内容基础：合同与贸易术语参考《商务英语常用术语释义》《商务英语实战精选》《Guide to Good Business Communications》及 ICC Incoterms® 2020 公开说明。例句中的公司、金额、日期、港口与单号均为虚构，仅作写法演示；Incoterms 规则以国际商会（ICC）官方文本为准。
+        </p>
+        <p class="foot-note">
+          免责提示：站内条款措辞与对照仅供学习与起草参考，不构成法律意见。正式合同应依据适用法与交易实际，由执业律师或合规人员审阅；援引 Incoterms 时必须写明「Incoterms® 2020」、术语与具体地点。
+        </p>
+        <h4 class="foot-h-gap">版权</h4>
+        <p class="foot-note">
+          站内例句、模板与讲解文字为作者整理撰写；提及的商标、标准与产品名称归各自权利人所有，仅作说明用途。
+        </p>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <div>
+        <p class="foot-copy">© 2026 外贸英语学习站 · 内容仅供学习与写作参考</p>
+        <div class="foot-beian">
+          <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">苏ICP备2026073104号-1</a>
+          <a href="https://beian.mps.gov.cn/#/query/webSearch?code=32021402005238"
+             target="_blank" rel="noreferrer">
+            <img src="/beian.png" alt="" />苏公网安备32021402005238号
+          </a>
+        </div>
+      </div>
+      <div class="foot-legal-right"><span class="app-version">v1.5.0</span></div>
+    </div>
+    <div class="foot-disclaimer">
+      <p>
+        <b>免责声明：</b>本站为个人非商业性语言学习分享，与任何企业、机构或客户无隶属关系，不代表雇主或第三方立场。
+      </p>
+      <p>
+        站内句式、模板与讲解基于公开资料与个人实务整理，仅供学习与写作参考，不构成商业、法律或合规承诺；
+        因直接套用站内表述导致的商务损失或纠纷，作者不承担责任。
+      </p>
+      <p>
+        站内文字与整理成果著作权归作者所有，转载请注明出处且不得用于商业用途；
+        文中提及的公司名、产品名、标准与商标归各自权利人，仅作技术说明，不代表隶属或背书。如涉第三方权利，请联系删除。
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
