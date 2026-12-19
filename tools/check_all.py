@@ -26,6 +26,7 @@ import json
 import os
 import re
 import socket
+import ssl
 import subprocess
 import sys
 import time
@@ -466,8 +467,19 @@ def step_browser(run, verify_dir):
 # ────────────────────────────────────────────────────────────────────────────
 # ④ 线上核对（字节 + 关键地址）
 # ────────────────────────────────────────────────────────────────────────────
+def _ssl_context():
+    """优先用 certifi 的 CA bundle：个别 Windows 环境的系统根证书列表含过期根，
+    Python 默认校验会报 certificate has expired（curl 走 Schannel 不受影响）。"""
+    try:
+        import certifi
+        return ssl.create_default_context(cafile=certifi.where())
+    except Exception:
+        return None
+
+
 def http_get(url, tries=3):
     last = None
+    ctx = _ssl_context()
     for _ in range(tries):
         req = urllib.request.Request(url, headers={
             'User-Agent': 'english-site-check/1.0',
@@ -475,7 +487,7 @@ def http_get(url, tries=3):
             'Pragma': 'no-cache',
         })
         try:
-            with urllib.request.urlopen(req, timeout=20) as r:
+            with urllib.request.urlopen(req, timeout=20, context=ctx) as r:
                 return r.status, r.read()
         except Exception as e:  # noqa
             last = e
