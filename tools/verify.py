@@ -369,6 +369,32 @@ def main():
         if '0 / 40' not in s or 'data-msg-good' not in s:
             bad('%s: 计分口径不是 40 题' % rel)
 
+    # 全站数字口径（2026-12-19）：首页、词库页、总库页同一组数字说法一致
+    # 真实规模：七主题 43 模块 / 610 句式 / 78 模板（6 主题有模板）；
+    # 词库 925 条词条 = 缩写 265（原表 261 + 编辑补充 4）+ 主题术语 160 + 高频词 500（另精句 4 句，不计入 925）。
+    idx = read('index.html')
+    gl = read('glossary/index.html')
+    for needle in ('265 条行业缩写', '4 条编辑补充', '160 条主题术语', '500 个高频词', '4 句精句', '925 条'):
+        if needle not in idx:
+            bad('index.html: 词库卡缺口径「%s」' % needle)
+    for needle in ('265 条行业缩写', '160 条主题术语', '500 个高频词', '925 条词条', '行业缩写合计 265 条'):
+        if needle not in gl:
+            bad('glossary/index.html: 缺口径「%s」' % needle)
+    if '<b id="stat-abbr">265</b>' not in gl or '<b id="stat-terms">160</b>' not in gl:
+        bad('glossary/index.html: 首屏统计不是 265 / 160')
+    for ph in ('43', '610', '78', '925'):
+        if not re.search(r'<div class="stat"><b>%s</b>' % ph, idx):
+            bad('index.html: hero 统计缺 %s' % ph)
+    for needle in ('6 个模块、12 份模板、80 条现场短句', '6 个模块、12 份模板、90 条短句',
+                   '6 个模块、12 份模板、70 条句式', '6 个模块、8 份模板、60 条句式、30 条术语',
+                   '6 个模块、10 张区域卡、50 条直说/中性/委婉三档句式、8 组案例', '5 个模块、8 份模板、60 条句式'):
+        if needle not in idx:
+            bad('index.html: 主题卡数字缺「%s」' % needle)
+    for rel2, (s2, pr2) in parsed.items():
+        for stale in ('765 条', '原表 261 条行业缩写', '261 条原表行业缩写', '第一个主题做邮件', '第二个做行业词汇'):
+            if stale in s2:
+                bad('%s: 残留旧口径「%s」' % (rel2, stale))
+
     # robots.txt / sitemap.xml
     rp = os.path.join(ROOT, 'robots.txt')
     if not os.path.isfile(rp):
