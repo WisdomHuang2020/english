@@ -162,11 +162,11 @@ def main():
                 bad('%s: 句式 data-id 重复' % rel)
             if 'id="phrase-list"' not in s or 'id="phrase-search"' not in s or 'id="only-fav"' not in s:
                 bad('%s: 句式交互节点缺失' % rel)
-        # 模板
+        # 模板（跨文化主题用区域卡片替代模板，不出 templates 页）
         rel = name + '/templates.html'
-        if rel not in parsed:
+        if sp.get('tpl') and rel not in parsed:
             bad('缺 %s' % rel)
-        else:
+        elif sp.get('tpl'):
             s, pr = parsed[rel]
             n = s.count('data-template')
             if n != sp['tpl']:
@@ -226,6 +226,15 @@ def main():
             bad('%s: 纠错行 %d 期望>=%d' % (name, erows, sp.get('errors', 0)))
         else:
             print('%s: 纠错 %d 行' % (name, erows))
+        # 区域卡片 / 案例计数（跨文化主题等）
+        if sp.get('cards'):
+            c = sum(s2.count('data-card=') for r2, (s2, p2) in parsed.items() if r2.startswith(name + '/'))
+            if c != sp['cards']:
+                bad('%s: 区域卡片 %d != %d' % (name, c, sp['cards']))
+        if sp.get('cases'):
+            c = sum(s2.count('data-case=') for r2, (s2, p2) in parsed.items() if r2.startswith(name + '/'))
+            if c != sp['cases']:
+                bad('%s: 案例 %d != %d' % (name, c, sp['cases']))
         # 首页入口 & 页面齐全
         for pg in sp['pages']:
             if not os.path.isfile(os.path.join(ROOT, name, pg + '.html')):

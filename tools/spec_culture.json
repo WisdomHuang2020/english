@@ -1,0 +1,22 @@
+{
+  "name": "culture",
+  "pages": [
+    "index",
+    "dimensions",
+    "west",
+    "asia-mena",
+    "holidays",
+    "negotiation",
+    "conflict",
+    "calendar",
+    "phrases",
+    "checklist",
+    "quiz"
+  ],
+  "phrases": 50,
+  "cards": 10,
+  "cases": 8,
+  "ck": 8,
+  "quiz": 10,
+  "errors": 0
+}

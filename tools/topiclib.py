@@ -192,9 +192,9 @@ def en(s):
 
 def tag(label):
     cls = 'tag'
-    if label == '偏正式':
+    if label in ('偏正式', '直接'):
         cls = 'tag tag--formal'
-    elif label == '友好':
+    elif label in ('友好', '委婉'):
         cls = 'tag tag--friendly'
     return '<span class="%s">%s</span>' % (cls, label)
 
