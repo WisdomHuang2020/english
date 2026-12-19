@@ -2,7 +2,7 @@
    行业词汇库 · 页面逻辑（零依赖，原生 JS）
    --------------------------------------------------------------------------
    数据：glossary-data.js（自动生成） + glossary-notes.js（人工详解）
-   三个视图：缩写速查 / 高频词 / 精句，全部本地渲染，搜索与筛选不刷新页面。
+   四个视图：缩写速查 / 高频词 / 主题术语 / 精句，全部本地渲染，搜索与筛选不刷新页面。
    已掌握状态存 localStorage['pk-glossary-mastered']（只存英文键，不存整条）。
    ========================================================================== */
 (function () {
@@ -10,6 +10,7 @@
 
   var DATA = window.PK_GLOSSARY;
   var NOTES = window.PK_GLOSSARY_NOTES || { abbr: [], words: {}, quotes: [], errata: [], categories: {} };
+  var TERMS = window.PK_GLOSSARY_TERMS || { groups: [], terms: [] };
   if (!DATA) return;
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -74,7 +75,7 @@
   }
 
   /* ── 视图切换 ─────────────────────────────────────────────────── */
-  var views = ['abbr', 'words', 'sentences'];
+  var views = ['abbr', 'words', 'terms', 'sentences'];
 
   /* 页签用**真路径**寻址：/glossary/abbr · /glossary/words · /glossary/sentences
      ────────────────────────────────────────────────────────────────
@@ -328,7 +329,8 @@
       r.el.hidden = !ok;
       if (ok) shown++;
     });
-    $$('.gx-group').forEach(function (g) {
+    var hostAbbr = $('#abbr-list');
+    if (hostAbbr) $$('.gx-group', hostAbbr).forEach(function (g) {
       var visible = $$('.gx-item', g).some(function (el) { return !el.hidden; });
       g.hidden = !visible;
     });
@@ -491,6 +493,107 @@
     if (txt) txt.textContent = '已掌握 ' + done + ' / ' + total + '（' + pct + '%）';
   }
 
+  /* ── 主题术语视图（路由 /glossary/terms）─────────────────────────
+     数据在 glossary-terms.js（editorial，非原表）：8 个主题 × 20 条。
+     结构与缩写视图一致，但每条都有详解，分组按主题（data-cat = 主题 key）。 */
+  var termIndex = [];
+  var TOTAL_TERMS = 0;
+
+  function renderTerms() {
+    var host = $('#term-list');
+    var chips = $('#term-chips');
+    if (!host) return;
+    var groups = TERMS.groups || [];
+    var terms = TERMS.terms || [];
+    var byG = {};
+    terms.forEach(function (t) { (byG[t.g] = byG[t.g] || []).push(t); });
+    TOTAL_TERMS = terms.length;
+
+    if (chips) {
+      var ch = ['<button class="chip on" type="button" data-cat="all">全部 <b>' + TOTAL_TERMS + '</b></button>'];
+      groups.forEach(function (g) {
+        var n = (byG[g.key] || []).length;
+        if (!n) return;
+        ch.push('<button class="chip" type="button" data-cat="' + esc(g.key) + '">' +
+          esc(g.cn) + ' <b>' + n + '</b></button>');
+      });
+      chips.innerHTML = ch.join('');
+    }
+
+    var frag = [];
+    groups.forEach(function (g) {
+      var items = byG[g.key] || [];
+      if (!items.length) return;
+      frag.push('<section class="gx-group" data-cat="' + esc(g.key) + '">');
+      frag.push('<div class="gx-group-head"><h3>' + esc(g.cn) +
+        (g.en ? ' <span class="gx-group-en">' + esc(g.en) + '</span>' : '') +
+        '<span class="gx-count">' + items.length + ' 条</span></h3>' +
+        (g.intro ? '<p class="gx-intro">' + rich(g.intro) + '</p>' : '') + '</div>');
+      frag.push('<div class="gx-grid">');
+      items.forEach(function (t) {
+        frag.push(
+          '<div class="gx-item has-note" data-cat="' + esc(g.key) + '">' +
+            '<div class="gx-row">' +
+              '<div class="gx-main"><span class="gx-en">' + esc(t.en) + '</span>' +
+                '<span class="gx-cn">' + esc(t.cn) + '</span></div>' +
+              '<button class="gx-toggle" type="button" aria-expanded="false">详解</button>' +
+            '</div>' +
+            '<div class="gx-note">' +
+              (t.tag ? '<span class="gx-tag">' + esc(t.tag) + '</span>' : '') +
+              '<p>' + rich(t.note) + '</p>' +
+              (t.ex ? '<p class="gx-ex"><span>例</span>' + rich(t.ex) + '</p>' : '') +
+            '</div>' +
+          '</div>');
+      });
+      frag.push('</div></section>');
+    });
+    host.innerHTML = frag.join('');
+
+    ['#stat-terms', '#tab-terms-count'].forEach(function (sel) {
+      var el = $(sel);
+      if (el) el.textContent = String(TOTAL_TERMS);
+    });
+
+    termIndex = $$('.gx-item', host).map(function (el) {
+      return {
+        el: el,
+        hay: norm(el.querySelector('.gx-en').textContent + el.querySelector('.gx-cn').textContent),
+        cat: el.getAttribute('data-cat')
+      };
+    });
+
+    $$('.gx-toggle', host).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var item = btn.closest('.gx-item');
+        var open = item.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.textContent = open ? '收起' : '详解';
+      });
+    });
+  }
+
+  var termState = { q: '', cat: 'all' };
+  function filterTerms() {
+    var q = norm(termState.q);
+    var shown = 0;
+    termIndex.forEach(function (r) {
+      var ok = true;
+      if (termState.cat !== 'all' && r.cat !== termState.cat) ok = false;
+      if (ok && q && r.hay.indexOf(q) < 0) ok = false;
+      r.el.hidden = !ok;
+      if (ok) shown++;
+    });
+    var host = $('#term-list');
+    if (host) $$('.gx-group', host).forEach(function (g) {
+      var visible = $$('.gx-item', g).some(function (el) { return !el.hidden; });
+      g.hidden = !visible;
+    });
+    var out = $('#term-count');
+    if (out) out.textContent = '显示 ' + shown + ' / ' + TOTAL_TERMS;
+    var empty = $('#term-empty');
+    if (empty) empty.hidden = shown !== 0;
+  }
+
   /* ── 精句视图（路由名 sentences，数据键仍是 quotes，原因见 views 处注释）── */
   function renderSentences() {
     var host = $('#quote-list');
@@ -543,6 +646,19 @@
       filterAbbr();
     });
 
+    var sT = $('#term-search');
+    if (sT) sT.addEventListener('input', function () { termState.q = sT.value; filterTerms(); });
+
+    var termBar = $('#term-chips');
+    if (termBar) termBar.addEventListener('click', function (e) {
+      var b = e.target.closest('.chip');
+      if (!b) return;
+      $$('.chip', termBar).forEach(function (c) { c.classList.remove('on'); });
+      b.classList.add('on');
+      termState.cat = b.getAttribute('data-cat');
+      filterTerms();
+    });
+
     var s2 = $('#word-search');
     if (s2) s2.addEventListener('input', function () { wordState.q = s2.value; filterWords(); });
 
@@ -579,11 +695,13 @@
   document.addEventListener('DOMContentLoaded', function () {
     renderAbbr();
     renderWords();
+    renderTerms();
     renderSentences();
     renderErrata();
     bind();
     filterAbbr();
     filterWords();
+    filterTerms();
     updateProgress();
     // 首屏：路径 → 旧 hash → 默认 abbr。showView 会把地址收敛成 /glossary/<view>
     showView(currentView());

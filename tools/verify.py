@@ -134,7 +134,7 @@ def main():
                     continue
                 bad('%s: 静态文件不存在 %s' % (rel, h))
                 continue
-            if base in ('/glossary/abbr', '/glossary/words', '/glossary/sentences', '/glossary/abbr/', '/glossary/words/', '/glossary/sentences/'):
+            if base in ('/glossary/abbr', '/glossary/words', '/glossary/terms', '/glossary/sentences', '/glossary/abbr/', '/glossary/words/', '/glossary/terms/', '/glossary/sentences/'):
                 continue  # 词汇库页签由站内脚本切换
             bad('%s: 断链 %s' % (rel, h))
 
@@ -330,6 +330,26 @@ def main():
             bad('%s: 主题家底表不足 %d 行' % (rel, sp_l['themes']))
     if 'href="/library/"' not in read('index.html'):
         bad('index.html: 首页缺 /library/ 入口')
+
+    # 词库 · 主题术语包（/glossary/terms）
+    tfp = os.path.join(ROOT, 'assets', 'js', 'glossary-terms.js')
+    if not os.path.isfile(tfp):
+        bad('缺 assets/js/glossary-terms.js')
+    else:
+        ts = io.open(tfp, encoding='utf-8').read()
+        term_keys = ('trade', 'payment', 'docs', 'expo', 'calls', 'outreach', 'contract', 'culture')
+        for k in term_keys:
+            n = len(re.findall(r'"g": "%s"' % k, ts))
+            if n != 20:
+                bad('glossary-terms.js: 主题 %s 条数 %d != 20' % (k, n))
+        if len(re.findall(r'"g": "', ts)) != 160:
+            bad('glossary-terms.js: 术语总数 != 160')
+    if 'glossary/index.html' in parsed:
+        s, pr = parsed['glossary/index.html']
+        for node in ('data-view="terms"', 'id="term-search"', 'id="term-list"', 'id="term-empty"', 'id="term-count"',
+                     'id="panel-terms"', '/assets/js/glossary-terms.js'):
+            if node not in s:
+                bad('glossary/index.html: 缺主题术语节点 %s' % node)
 
     # 自测页：25 题（邮件 12 + 跨主题综合卷 B 组 13）
     rel = 'practice.html'

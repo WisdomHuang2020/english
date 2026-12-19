@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>行业词汇库 · 照明与 LED 驱动 ODM 英语 | 外贸英语学习站</title>
-<meta name="description" content="照明 / LED 驱动 ODM 行业英语词汇库：261 条原表缩写 + 4 条编辑补充，按专业、测试、认证、商务、包装运输、安装、零件名称、工艺生产、质量管理九类组织，另有 500 个高频词与精句分享。可搜索、可按字母查、可标记已掌握，重点条目附中文详解与例句。" />
+<meta name="description" content="照明 / LED 驱动 ODM 行业英语词汇库：261 条原表缩写 + 4 条编辑补充，按专业、测试、认证、商务、包装运输、安装、零件名称、工艺生产、质量管理九类组织；另有 160 条按主题分组的商务术语（报价与贸易术语、付款结算、单证物流、展会拜访、电话会议、客户开发、合同条款、跨文化）、500 个高频词与精句。可搜索、可按主题筛选、可标记已掌握，重点条目附中文详解与例句。" />
 <link rel="canonical" href="https://www.english.power-knowledge.tech/glossary/" />
 <meta name="theme-color" content="#0a0a0a" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f766e'/><path d='M9 13v10M23 13v10M9 18h14' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/></svg>" />
@@ -74,16 +74,18 @@
       <h1>把散在文件里的缩写，<br />攒成一套<em>能查、能讲</em>的库</h1>
       <p class="lead">
         原表 261 条行业缩写、500 个高频词、4 句精句，来自《SSE 常用英语 2026-07-18 整理版》；
-        另补 4 条<strong>编辑补充</strong>词条（VAVE、ETD、ETA、Milestone），页面上单独标注。
+        另补 4 条<strong>编辑补充</strong>词条（VAVE、ETD、ETA、Milestone）与 <strong>160 条主题术语包</strong>（8 个主题 × 20 条，按主题分组），页面上单独标注。
         每条都有中文；其中重点条目另配<strong>详解</strong>——它在 ODM 流程的哪一环、客户会在什么场合问、
         哪几个词最容易被混着用。原表的笔误和口径问题我没悄悄改，集中列在页尾<strong>勘误表</strong>里，改表与改站分开。
       </p>
       <div class="hero-actions">
         <a class="btn" href="/glossary/abbr" data-view="abbr">按缩写查 →</a>
         <a class="btn btn--ghost" href="/glossary/words" data-view="words">按单词背</a>
+        <a class="btn btn--ghost" href="/glossary/terms" data-view="terms">按主题术语查</a>
       </div>
       <div class="stats">
         <div class="stat"><b id="stat-abbr">265</b><span id="stat-cats">行业缩写 · 9 类</span></div>
+        <div class="stat"><b id="stat-terms">160</b><span id="stat-term-groups">主题术语 · 8 类</span></div>
         <div class="stat"><b>500</b><span>高频单词</span></div>
         <div class="stat"><b>200+</b><span>条详解与例句</span></div>
         <div class="stat"><b id="stat-errata">14</b><span>处原表勘误</span></div>
@@ -97,6 +99,7 @@
         <span class="co-title">怎么用这个库</span>
         谈判、评审、客诉时按<strong>缩写</strong>查（分类按 ODM 流程排：专业 → 测试 → 认证 → 商务 → 包装运输 → 安装 → 零件名称 → 工艺生产 → 质量）；
         平时通勤按<strong>单词</strong>背，勾选右侧方框记「已掌握」，进度存在本机；
+        写报价、审信用证、约展会、开会前，按<strong>主题术语</strong>查（8 个主题：报价与贸易术语 → 付款 → 单证物流 → 展会 → 电话会议 → 客户开发 → 合同条款 → 跨文化）；
         客户邮件里读不懂的句子，去<strong>精句</strong>看语感。
         带绿色左边框的条目有详解，点「详解」展开。
       </div>
@@ -108,6 +111,7 @@
     <div class="gx-tabs" role="tablist" aria-label="词汇视图">
       <button class="gx-tab" type="button" role="tab" data-view="abbr" aria-selected="true">缩写速查 <b id="tab-abbr-count">265</b></button>
       <button class="gx-tab" type="button" role="tab" data-view="words" aria-selected="false">高频单词 <b>500</b></button>
+      <button class="gx-tab" type="button" role="tab" data-view="terms" aria-selected="false">主题术语 <b id="tab-terms-count">160</b></button>
       <button class="gx-tab" type="button" role="tab" data-view="sentences" aria-selected="false">精句 <b>4</b></button>
     </div>
 
@@ -146,6 +150,20 @@
       <div class="gx-empty" id="word-empty" hidden>没有匹配的单词。清空搜索框或点「全部」字母。</div>
     </section>
 
+    <!-- ── 主题术语 ─────────────────────────────────────────── -->
+    <section id="panel-terms" role="tabpanel" aria-label="主题术语" hidden>
+      <div class="gx-toolbar">
+        <input class="search-input" id="term-search" type="search"
+               placeholder="搜索术语或中文，例如：DDP、不符点、甩柜、斋月…" autocomplete="off" />
+        <div class="filters" id="term-chips"></div>
+        <div class="gx-meta">
+          <span id="term-count"></span>
+        </div>
+      </div>
+      <div id="term-list"></div>
+      <div class="gx-empty" id="term-empty" hidden>没有匹配的术语。换个词试试，或者点「全部」。</div>
+    </section>
+
     <!-- ── 精句 ─────────────────────────────────────────────── -->
     <section id="panel-sentences" role="tabpanel" aria-label="精句" hidden>
       <div id="quote-list"></div>
@@ -180,6 +198,10 @@
           词条正文来自《SSE 常用英语 2026-07-18 整理版.xlsx》（常用缩写 / 新单词 / 英语精句 三个工作表），
           逐字保留，未作改写；数量为 261 条缩写、500 个单词、4 条精句。
           另有 4 条<strong>编辑补充</strong>词条（VAVE、ETD、ETA、Milestone），条目上单独标注、与原表内容分开计数，故缩写合计 265 条。
+        </p>
+        <p style="margin:0 0 6px">
+          <strong>主题术语</strong>页签的 160 条术语为编辑撰写（8 个主题 × 20 条），不属于原表，按主题分组；
+          每条给一句定义与用法提示，部分附外贸例句（公司与人物均为虚构）。它与缩写速查分开计数、互不替代。
         </p>
         <p style="margin:0 0 6px">
           <strong>分类是站内重排，原表未改。</strong>原表按 10 栏（宽表三列一组）组织，且同一栏里常混着两三类词。
@@ -270,7 +292,7 @@
         </div>
       </div>
       <div class="foot-legal-right">
-        <span class="app-version">v1.12.0</span>
+        <span class="app-version">v1.13.0</span>
       </div>
     </div>
 
@@ -294,6 +316,7 @@
 <script src="/assets/js/site.js" defer></script>
 <script src="/assets/js/glossary-data.js" defer></script>
 <script src="/assets/js/glossary-notes.js" defer></script>
+<script src="/assets/js/glossary-terms.js" defer></script>
 <script src="/assets/js/glossary.js" defer></script>
 </body>
 </html>
