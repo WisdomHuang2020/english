@@ -14,6 +14,14 @@ VERSION = io.open(os.path.join(ROOT, 'tools', 'version.txt'), encoding='utf-8').
 SITE = 'https://www.english.power-knowledge.tech'
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 
+# 词库页四个页签走「真路径」：/glossary/abbr · /words · /terms · /sentences。
+# 磁盘上只有 glossary/index.html 一份，这 4 个地址没有同名文件：线上由 nginx alias
+# （deploy/nginx-english.conf）直接发同一份 HTML，本地预览由 .verify/serve_static.py 模拟，
+# 前端再按路径末段决定打开哪个页签；页面的 canonical 与 sitemap 也用这 4 个地址。
+# 因此链接检查把它们列为合法路由白名单；下方另有核对：nginx 里确实有 4 条 alias，
+# 白名单才不会变成掩盖真断链的后门。
+TAB_PATHS = tuple('/glossary/' + v for v in ('abbr', 'words', 'terms', 'sentences'))
+
 PROBLEMS = []
 
 
@@ -135,9 +143,20 @@ def main():
                     continue
                 bad('%s: 静态文件不存在 %s' % (rel, h))
                 continue
-            if base in ('/glossary/abbr', '/glossary/words', '/glossary/terms', '/glossary/sentences', '/glossary/abbr/', '/glossary/words/', '/glossary/terms/', '/glossary/sentences/'):
-                continue  # 词汇库页签由站内脚本切换
+            if base.rstrip('/') in TAB_PATHS:
+                continue  # 词库页签真路径：nginx alias 指向 glossary/index.html，不是断链
             bad('%s: 断链 %s' % (rel, h))
+
+    # 白名单的依据：nginx 必须给 4 个页签路径各配一条 alias 指向同一份 glossary/index.html
+    conf_fp = os.path.join(ROOT, 'deploy', 'nginx-english.conf')
+    if not os.path.isfile(conf_fp):
+        bad('缺 deploy/nginx-english.conf，无法核对页签 alias 白名单')
+    else:
+        conf = io.open(conf_fp, encoding='utf-8').read()
+        for tp in TAB_PATHS:
+            pat = r'location\s*=\s*' + re.escape(tp) + r'\s*\{[^}]*alias\s+\S*glossary/index\.html'
+            if not re.search(pat, conf):
+                bad('nginx 配置缺页签 alias 规则 %s（verify.py 的 TAB_PATHS 白名单会掩盖真断链）' % tp)
 
     # 主题资产
     SPECS = {}
