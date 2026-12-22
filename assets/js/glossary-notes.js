@@ -86,7 +86,12 @@ window.PK_GLOSSARY_NOTES = {
     { cat: 'Certification', match: 'IC / NON-IC', tag: '结构', note: 'Insulation Contact rated：可接触保温棉。NON-IC 则不能，必须留出散热空间或加过温保护。北美嵌入式筒灯最常被问的一条。', ex: 'Is this fixture IC-rated? It will be installed under blown-in insulation.' },
     { cat: 'Testing', match: 'IES file', tag: '光学', note: 'IES（IESNA LM-63）格式的光度文件，内含配光曲线与光通量。客户做照明设计（DIALux/AGi32）时要的就是这个文件。' },
     { cat: 'Certification', match: 'LM80', tag: '寿命', note: 'LM-80 是 LED 封装/模组的光通维持率测试方法（不是整灯，也不是 UL 燃烧等级）。常见报 6000 h 数据 + 推算到 36000 h。' },
-    { cat: 'Certification', match: 'LM79', tag: '光学', err: true, note: 'LM-79 测整灯电光参数（光通量、光效、色度、配光），LM-80 测 LED 封装光衰，LM-82 测光源/光引擎随温度的电光特性。**原表这一行中文写成「UL塑料燃烧等级」，与英文完全不符，属错位**（已登记勘误）。' },
+    /* cnFix：原表该行中文「UL塑料燃烧等级」与英文完全错位。原表数据逐字保留、
+       勘误表照旧登记，这里只给渲染层一条订正释义，避免读者被错译带偏。IES 口径：
+       LM-79 整灯电气与光度测量 / LM-80 LED 光源光通维持率 / LM-82 光引擎随温度的光电特性。 */
+    { cat: 'Certification', match: 'LM79', tag: '光学', err: true,
+      cnFix: 'LM-79 整灯电气与光度测量 / LM-80 LED 光通维持率 / LM-82 光引擎温度光电特性',
+      note: 'LM-79 测整灯电光参数（光通量、光效、色度、配光），LM-80 测 LED 封装光衰，LM-82 测光源/光引擎随温度的电光特性。**原表这一行中文写成「UL塑料燃烧等级」，与英文完全不符，属错位**（已登记勘误）。' },
     { cat: 'Certification', match: 'NSF', tag: '卫生', note: '美国国家卫生基金会认证，食品加工/餐饮环境照明与设备要求。客户做食品厂项目时会提「NSF listed」。' },
     { cat: 'Certification', match: 'RoHS', tag: '化学', note: '欧盟有害物质限制（铅、汞、镉、六价铬、多溴联苯等 10 项）。和 REACH（化学品注册评估授权）是两套法规，客户常一起要。' },
     { cat: 'Testing', match: 'SDCM', tag: '光学', note: '色容差（色坐标偏差步长），5-step 是常规、3-step 是高端。SDCM 与 CCT 是两个维度：色温对了，色容差仍可能超。' },

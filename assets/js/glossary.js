@@ -259,7 +259,9 @@
           '<div class="gx-item' + (note ? ' has-note' : '') + '" data-cat="' + esc(c.en) + '">' +
             '<div class="gx-row">' +
               '<div class="gx-main"><span class="gx-en">' + esc(it.en) + '</span>' +
-                '<span class="gx-cn">' + esc(it.cn) + '</span>' +
+                /* 原表 cn 逐字保留在 glossary-data.js；若人工层给了 cnFix（如 LM79
+                   原表错译成「UL塑料燃烧等级」），这里显示订正释义。勘误表不受影响。 */
+                '<span class="gx-cn">' + esc((note && note.cnFix) || it.cn) + '</span>' +
                 (it.moved ? '<span class="gx-origin" title="原表「' + esc(it.origCn) + '」栏的条目，按语义归到这里">原属 ' + esc(it.origCn) + '</span>' : '') +
               '</div>' +
               (note ? '<button class="gx-toggle" type="button" aria-expanded="false">详解</button>' : '') +
